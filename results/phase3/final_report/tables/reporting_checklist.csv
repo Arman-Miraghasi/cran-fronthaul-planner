@@ -1,0 +1,13 @@
+requirement_id,requirement,status,artifact_paths
+profiles,"Assignment p. 1 - 24-hour profiles for residential, office, and mixed RRHs",generated,baseline/rrh_traffic_profiles.png
+baseline_hours,"Assignment p. 1, 1a - separate minimum-delay load figures at 08:00, 15:00, and 21:00",generated,baseline/minimum_delay_0800.png | baseline/minimum_delay_1500.png | baseline/minimum_delay_2100.png | tables/baseline_pool_loads.csv
+baseline_sensitivity,"Assignment p. 1, 1b - grouped baseline profiles at the reference and modeled peak",generated,baseline/scenario_loads_1500.png | baseline/scenario_loads_1700.png | tables/baseline_pool_loads.csv
+network,"Assignment p. 1, 1c - total daily network demand, following the written Figure 4.21 description",generated,baseline/network_daily_traffic.png
+assigned_counts,"Assignment p. 2, 2a(i-ii) - per-pool RRH counts by method",generated,balancing/rrh_counts_k20.png | balancing/rrh_counts_k35.png | balancing/rrh_counts_k50.png
+hour_changes,"Assignment p. 2, 2b - theoretical hour-to-hour RRH changes and fixed adoption",generated,tables/hourly_assignment_changes.csv | engineering_summary.md
+sensitivity,"Assignment p. 2, 2c - traffic balancing with residential, office, and mixed demand",generated,traffic_scenarios/balanced_sensitivity_k20.png | traffic_scenarios/balanced_sensitivity_k35.png | traffic_scenarios/balanced_sensitivity_k50.png | tables/traffic_balancing_sensitivity.csv
+distances,"Assignment p. 2, 2d - assigned-link distance bins, following the written Figure 4.3 description",generated,distance_analysis/assigned_distance_k20.png | distance_analysis/assigned_distance_k35.png | distance_analysis/assigned_distance_k50.png | tables/assigned_link_distance_histograms.csv
+daily_mean,"Assignment p. 2, 2e - per-pool 24-hour mean demand, following the written Figure 4.4 description",generated,balancing/mean_daily_pool_load_k20.png | balancing/mean_daily_pool_load_k35.png | balancing/mean_daily_pool_load_k50.png | tables/mean_hourly_pool_loads.csv
+cross_layout,"Assignment p. 2 and Stage 5B - three layouts, fairness, concentration, distance, RTT and coverage",generated,tables/cross_layout_comparison.csv | pool_comparison/fairness_and_load.png | pool_comparison/link_tradeoffs.png | pool_comparison/coverage_and_alternatives.png | engineering_summary.md
+peak_load,Stage 5B - per-pool traffic load by method at the modeled peak and adopted mapping,generated,balancing/peak_pool_load_k20.png | balancing/peak_pool_load_k35.png | balancing/peak_pool_load_k50.png
+provisioning,Assignment p. 1 - processing-card provisioning requires an approved capacity model,capacity model required,engineering_summary.md

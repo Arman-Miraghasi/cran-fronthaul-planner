@@ -1,0 +1,25 @@
+# Synthetic examples for exercising the pipeline. Replace values here when
+# sourced demand is available. Each profile independently lists 00:00-23:00.
+unit: MBph
+curve_source:
+  status: synthetic_example
+  description: Illustrative values chosen for this project. No Barcelona measurements or thesis data were used.
+  scale: Absolute MB per one-hour interval for one RRH. Each RRH of a given profile uses the same values without further scaling.
+
+reference_hour:
+  policy: designated  # designated or modeled_peak
+  designated_hour: 15
+
+traffic_balancing:
+  adoption_policy: modeled_peak  # Use designated_reference only for an approved override.
+
+profiles:
+  residential: [80, 60, 45, 35, 35, 45, 70, 110,
+                150, 165, 170, 175, 185, 190, 200, 210,
+                240, 290, 360, 430, 470, 450, 345, 200]
+  office: [35, 30, 25, 25, 30, 55, 100, 190,
+            300, 390, 450, 470, 440, 430, 460, 450,
+            405, 330, 230, 150, 105, 80, 60, 45]
+  mixed: [70, 55, 45, 40, 45, 65, 105, 180,
+          260, 300, 325, 350, 365, 355, 370, 375,
+          390, 425, 435, 450, 430, 380, 280, 150]

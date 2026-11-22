@@ -1,0 +1,302 @@
+{
+  "figure_dpi": 300,
+  "traffic_unit": "MBph",
+  "modeled_peak": "17:00",
+  "reference_hour": "15:00",
+  "adoption_hour": "17:00",
+  "curve_source": {
+    "status": "synthetic_example",
+    "description": "Illustrative values chosen for this project. No Barcelona measurements or thesis data were used.",
+    "scale": "Absolute MB per one-hour interval for one RRH. Each RRH of a given profile uses the same values without further scaling."
+  },
+  "input_sha256": {
+    "phase3/pool_scenarios/manifest.json": "123d1dcc4d07d6eb8d3b3ad52d63109cb0733606c168e6d8c8b7d62676ffc61c",
+    "phase3/traffic_model/metadata.json": "4787ed0da1d37e92ec6858a920b23c8425c8a46c5c6863fb53ebce2d4d67972b",
+    "phase3/traffic_balancing_k35/traffic_balancing_metadata.json": "e85f369cbeded10e8db662fca0b32dbf5322fdbebfe5e51d364eebc79b43a4be",
+    "phase3/traffic_model/hourly_profiles.csv": "1f720b8e1de0ba252143060b034da3267a7dc6cb913eeaff1a4ffef13777ffdc",
+    "min_delay_from_30/scenario_rrhs.csv": "acb80f08b4c1152dd729d01a695d2719127287842c7493cc759af62c4f4a0cad",
+    "phase3/traffic_model/scenario_comparison.csv": "320b9aeac4dad6abf1dee0a7f463caf11c958179fa097181495d9cc51b1bf418",
+    "phase3/traffic_model/hourly_network_loads.csv": "2c48490041a751829b584f3efb5b2e1e5824c7c157dbed1263304501319f0c53",
+    "phase3/pool_scenarios/cross_scenario_comparison.csv": "fa68f9953ba46579588cc8dd46047149a74e59e9160f2ff19eee4345a9764f68",
+    "phase3/pool_scenarios/few_k20/active_pools.csv": "2380f9be9e45956e5f2c321cfc4e2d50b50952b6679d60ecb52ff898c6c62ac3",
+    "phase3/pool_scenarios/few_k20/feasible_links.csv": "831050460651dfa25825338be68105ab3952a145455a9d924d1fff5017bd37fb",
+    "phase3/pool_scenarios/few_k20/rrh_assignments.csv": "42a9a23635764b2729a9da77b4b59d4c070003c67e63c8d6be401273d4e3a7a4",
+    "phase3/pool_scenarios/few_k20/pool_snapshot_loads.csv": "ea9d2ddd17315d01b5082b34c14ab0d1ec1f4d41e02dede1108b65faa2ffbb56",
+    "phase3/pool_scenarios/few_k20/scenario_summary.csv": "c03edd0fbef8a9c952485af60eccfed2f72bbab9dd9ae66c86a791ec1bb546b1",
+    "phase3/pool_scenarios/few_k20/adopted_assignments.csv": "78d1971095fbfccc10a3f26aded70ea9ec9ed4cc824cd08a0134fa357318e8e5",
+    "phase3/pool_scenarios/few_k20/fixed_hourly_pool_loads.csv": "275558d9faeffb2c53cc249571a38f90fdd3135777cd12d10b720c28aa0f7280",
+    "phase3/pool_scenarios/few_k20/hourly_reassignment_counts.csv": "1199ae88ae6f144cf650c4df939e31c12bef3c36536a117667fcd21d2679b785",
+    "phase3/pool_scenarios/normal_k35/active_pools.csv": "2842902cd1c181a47f21dad7a3318770a7e5a0f9e10b8578d9ca0cee9e26529c",
+    "phase3/pool_scenarios/normal_k35/feasible_links.csv": "1b228b14a1fc9649919fe832d3395ae45671f1588d8473ba51e0657a1fa67463",
+    "phase3/pool_scenarios/normal_k35/rrh_assignments.csv": "b5e853057128832c12eda26888c60d66052b7b0780713d2662cc97b52e02192b",
+    "phase3/pool_scenarios/normal_k35/pool_snapshot_loads.csv": "13ff8141da18bca23b93fd241b1461afd511547c9425a17b617c78575dc1fd87",
+    "phase3/pool_scenarios/normal_k35/scenario_summary.csv": "c9568287a8084a7e745757e6bbff19818cf52cf60eaf5953d365232a3224f85d",
+    "phase3/pool_scenarios/normal_k35/adopted_assignments.csv": "a12cfddb8dc467806ead3e26f5043ed536e880348d5f589e2c7dee3602b5c892",
+    "phase3/pool_scenarios/normal_k35/fixed_hourly_pool_loads.csv": "8b49d3b6432f0c18099cf3eac68865678c207bf03ff726f3c295ca0df8cd5f45",
+    "phase3/pool_scenarios/normal_k35/hourly_reassignment_counts.csv": "ee009808e29206775b9420bc345d136cb66f414fd25a43293da87f57f9916f0d",
+    "phase3/pool_scenarios/many_k50/active_pools.csv": "0459ffc62828361f83b7499f7c5baa858053060896654b1a77fe2d5f47fd93ea",
+    "phase3/pool_scenarios/many_k50/feasible_links.csv": "c9389798551efa8ce8391777213256ffffb34e62efa4f70d20fd9c9988208556",
+    "phase3/pool_scenarios/many_k50/rrh_assignments.csv": "6f68f47bfe1e0515262b0fb733cf3f36bb689a50c0dc25a48cc697436eb652b6",
+    "phase3/pool_scenarios/many_k50/pool_snapshot_loads.csv": "662fcc5cb0602a01969d7722020bd84e33d738b2b444da0a86f001c10e8c405e",
+    "phase3/pool_scenarios/many_k50/scenario_summary.csv": "a932d4c7958b4367d32a29d1909cfb370712696be7ecc303f47c452de0fefb87",
+    "phase3/pool_scenarios/many_k50/adopted_assignments.csv": "3bace7ea6ff7f443f536c2b437508faa54f274da546feecc55b919614e667689",
+    "phase3/pool_scenarios/many_k50/fixed_hourly_pool_loads.csv": "d0577ac3c7c41535c844b840da252fc334e4ffd0444791bcb7bf9e7ad5bb2cf3",
+    "phase3/pool_scenarios/many_k50/hourly_reassignment_counts.csv": "0fea622299ccb7fa4cd4ae7b89f5feb91f5917fe911ebb52e8dd5c960dcf20f9",
+    "phase3/count_balancing_k35/pool_rrh_counts.csv": "577de4a9acb79733146176476c6a07fc5300d1cd7a0202b61f658095084ecc03",
+    "phase3/traffic_balancing_k35/adopted_traffic_assignments.csv": "a12cfddb8dc467806ead3e26f5043ed536e880348d5f589e2c7dee3602b5c892",
+    "phase3/traffic_balancing_k35/fixed_adopted_hourly_loads.csv": "da5f6e96fc96258c53a4f100ac7d5bc30183ab3bdeaf3422c5c7365f365edf5d"
+  },
+  "requirements": {
+    "profiles": "Assignment p. 1 - 24-hour profiles for residential, office, and mixed RRHs",
+    "baseline_hours": "Assignment p. 1, 1a - separate minimum-delay load figures at 08:00, 15:00, and 21:00",
+    "baseline_sensitivity": "Assignment p. 1, 1b - grouped baseline profiles at the reference and modeled peak",
+    "network": "Assignment p. 1, 1c - total daily network demand, following the written Figure 4.21 description",
+    "assigned_counts": "Assignment p. 2, 2a(i-ii) - per-pool RRH counts by method",
+    "hour_changes": "Assignment p. 2, 2b - theoretical hour-to-hour RRH changes and fixed adoption",
+    "sensitivity": "Assignment p. 2, 2c - traffic balancing with residential, office, and mixed demand",
+    "distances": "Assignment p. 2, 2d - assigned-link distance bins, following the written Figure 4.3 description",
+    "daily_mean": "Assignment p. 2, 2e - per-pool 24-hour mean demand, following the written Figure 4.4 description",
+    "cross_layout": "Assignment p. 2 and Stage 5B - three layouts, fairness, concentration, distance, RTT and coverage",
+    "peak_load": "Stage 5B - per-pool traffic load by method at the modeled peak and adopted mapping",
+    "provisioning": "Assignment p. 1 - processing-card provisioning requires an approved capacity model"
+  },
+  "artifacts": [
+    {
+      "path": "baseline/minimum_delay_0800.png",
+      "requirements": [
+        "baseline_hours"
+      ],
+      "caption": "Minimum-delay pool traffic at 08:00. Normal layout (K=35) | Existing profile mix | Synthetic demand."
+    },
+    {
+      "path": "baseline/minimum_delay_1500.png",
+      "requirements": [
+        "baseline_hours"
+      ],
+      "caption": "Minimum-delay pool traffic at 15:00. Normal layout (K=35) | Existing profile mix | Synthetic demand."
+    },
+    {
+      "path": "baseline/minimum_delay_2100.png",
+      "requirements": [
+        "baseline_hours"
+      ],
+      "caption": "Minimum-delay pool traffic at 21:00. Normal layout (K=35) | Existing profile mix | Synthetic demand."
+    },
+    {
+      "path": "baseline/scenario_loads_1500.png",
+      "requirements": [
+        "baseline_sensitivity"
+      ],
+      "caption": "Minimum-delay traffic by demand scenario at 15:00. Normal layout (K=35) | Reference | Synthetic demand."
+    },
+    {
+      "path": "baseline/scenario_loads_1700.png",
+      "requirements": [
+        "baseline_sensitivity"
+      ],
+      "caption": "Minimum-delay traffic by demand scenario at 17:00. Normal layout (K=35) | Modeled peak | Synthetic demand."
+    },
+    {
+      "path": "tables/baseline_pool_loads.csv",
+      "requirements": [
+        "baseline_hours",
+        "baseline_sensitivity"
+      ],
+      "caption": "Source values for the normal-layout minimum-delay figures."
+    },
+    {
+      "path": "baseline/rrh_traffic_profiles.png",
+      "requirements": [
+        "profiles"
+      ],
+      "caption": "Hourly traffic profiles per RRH. Three independently specified synthetic profiles."
+    },
+    {
+      "path": "baseline/network_daily_traffic.png",
+      "requirements": [
+        "network"
+      ],
+      "caption": "Total network traffic over 24 hours. Synthetic demand summed across all 1,220 RRHs."
+    },
+    {
+      "path": "balancing/rrh_counts_k20.png",
+      "requirements": [
+        "assigned_counts"
+      ],
+      "caption": "Assigned RRHs by pool and method. Few pools (K=20) | Existing profile mix | Adoption hour 17:00."
+    },
+    {
+      "path": "balancing/peak_pool_load_k20.png",
+      "requirements": [
+        "peak_load"
+      ],
+      "caption": "Pool traffic at modeled peak 17:00. Few pools (K=20) | Synthetic demand | Fixed mappings, traffic adoption 17:00."
+    },
+    {
+      "path": "balancing/mean_daily_pool_load_k20.png",
+      "requirements": [
+        "daily_mean"
+      ],
+      "caption": "Mean hourly pool traffic over 24 hours. Few pools (K=20) | Synthetic demand | Arithmetic mean under fixed mappings."
+    },
+    {
+      "path": "traffic_scenarios/balanced_sensitivity_k20.png",
+      "requirements": [
+        "sensitivity"
+      ],
+      "caption": "Traffic-balanced pool loads at 15:00. Few pools (K=20) | Reference-hour assignments solved separately | Synthetic demand."
+    },
+    {
+      "path": "distance_analysis/assigned_distance_k20.png",
+      "requirements": [
+        "distances"
+      ],
+      "caption": "Distribution of assigned fronthaul link lengths. Few pools (K=20) | Adoption hour 17:00 | 1,220 RRHs per method."
+    },
+    {
+      "path": "balancing/rrh_counts_k35.png",
+      "requirements": [
+        "assigned_counts"
+      ],
+      "caption": "Assigned RRHs by pool and method. Normal pools (K=35) | Existing profile mix | Adoption hour 17:00."
+    },
+    {
+      "path": "balancing/peak_pool_load_k35.png",
+      "requirements": [
+        "peak_load"
+      ],
+      "caption": "Pool traffic at modeled peak 17:00. Normal pools (K=35) | Synthetic demand | Fixed mappings, traffic adoption 17:00."
+    },
+    {
+      "path": "balancing/mean_daily_pool_load_k35.png",
+      "requirements": [
+        "daily_mean"
+      ],
+      "caption": "Mean hourly pool traffic over 24 hours. Normal pools (K=35) | Synthetic demand | Arithmetic mean under fixed mappings."
+    },
+    {
+      "path": "traffic_scenarios/balanced_sensitivity_k35.png",
+      "requirements": [
+        "sensitivity"
+      ],
+      "caption": "Traffic-balanced pool loads at 15:00. Normal pools (K=35) | Reference-hour assignments solved separately | Synthetic demand."
+    },
+    {
+      "path": "distance_analysis/assigned_distance_k35.png",
+      "requirements": [
+        "distances"
+      ],
+      "caption": "Distribution of assigned fronthaul link lengths. Normal pools (K=35) | Adoption hour 17:00 | 1,220 RRHs per method."
+    },
+    {
+      "path": "balancing/rrh_counts_k50.png",
+      "requirements": [
+        "assigned_counts"
+      ],
+      "caption": "Assigned RRHs by pool and method. Many pools (K=50) | Existing profile mix | Adoption hour 17:00."
+    },
+    {
+      "path": "balancing/peak_pool_load_k50.png",
+      "requirements": [
+        "peak_load"
+      ],
+      "caption": "Pool traffic at modeled peak 17:00. Many pools (K=50) | Synthetic demand | Fixed mappings, traffic adoption 17:00."
+    },
+    {
+      "path": "balancing/mean_daily_pool_load_k50.png",
+      "requirements": [
+        "daily_mean"
+      ],
+      "caption": "Mean hourly pool traffic over 24 hours. Many pools (K=50) | Synthetic demand | Arithmetic mean under fixed mappings."
+    },
+    {
+      "path": "traffic_scenarios/balanced_sensitivity_k50.png",
+      "requirements": [
+        "sensitivity"
+      ],
+      "caption": "Traffic-balanced pool loads at 15:00. Many pools (K=50) | Reference-hour assignments solved separately | Synthetic demand."
+    },
+    {
+      "path": "distance_analysis/assigned_distance_k50.png",
+      "requirements": [
+        "distances"
+      ],
+      "caption": "Distribution of assigned fronthaul link lengths. Many pools (K=50) | Adoption hour 17:00 | 1,220 RRHs per method."
+    },
+    {
+      "path": "tables/assigned_link_distance_histograms.csv",
+      "requirements": [
+        "distances"
+      ],
+      "caption": "Assigned-link counts by distance interval."
+    },
+    {
+      "path": "tables/mean_hourly_pool_loads.csv",
+      "requirements": [
+        "daily_mean"
+      ],
+      "caption": "Arithmetic means of 24 hourly pool loads under fixed mappings."
+    },
+    {
+      "path": "tables/traffic_balancing_sensitivity.csv",
+      "requirements": [
+        "sensitivity"
+      ],
+      "caption": "Independently balanced synthetic profile scenarios at the reference hour."
+    },
+    {
+      "path": "tables/cross_layout_comparison.csv",
+      "requirements": [
+        "cross_layout"
+      ],
+      "caption": "All three methods on the adopted existing-mix mappings."
+    },
+    {
+      "path": "pool_comparison/fairness_and_load.png",
+      "requirements": [
+        "cross_layout"
+      ],
+      "caption": "Fairness and peak load by pool layout. Synthetic demand | Fixed traffic mapping from 17:00 | Peak load evaluated at 17:00."
+    },
+    {
+      "path": "pool_comparison/link_tradeoffs.png",
+      "requirements": [
+        "cross_layout"
+      ],
+      "caption": "Assigned-link performance and reassignment. Synthetic demand | Fixed traffic mapping from 17:00 | Peak load evaluated at 17:00."
+    },
+    {
+      "path": "pool_comparison/coverage_and_alternatives.png",
+      "requirements": [
+        "cross_layout"
+      ],
+      "caption": "Coverage and connection alternatives by pool layout. Synthetic demand | Fixed traffic mapping from 17:00 | Peak load evaluated at 17:00."
+    },
+    {
+      "path": "tables/hourly_assignment_changes.csv",
+      "requirements": [
+        "hour_changes"
+      ],
+      "caption": "Theoretical RRH changes and percentages between modeled hours. The adopted mapping is fixed for daily evaluation."
+    },
+    {
+      "path": "tables/reporting_checklist.csv",
+      "requirements": [],
+      "caption": "Reporting requirements and associated artifacts."
+    },
+    {
+      "path": "engineering_summary.md",
+      "requirements": [
+        "cross_layout",
+        "hour_changes",
+        "provisioning"
+      ],
+      "caption": "Engineering findings, limitations, figure captions, and table references."
+    },
+    {
+      "path": "manifest.json",
+      "requirements": [],
+      "caption": "Artifact inventory and input checksums."
+    }
+  ]
+}

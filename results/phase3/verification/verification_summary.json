@@ -1,0 +1,55 @@
+{
+  "overall_status": "Numerical and reporting verification passed with a partial provisioning requirement",
+  "baseline_git_head": "88ef905",
+  "environment": {
+    "platform": "Windows",
+    "python": "3.14.2",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2"
+  },
+  "automated_tests": {"passed": 50, "failed": 0, "original_phase2_included": 15},
+  "phase2_saved_result_checks": {"start_30": 70345, "start_40": 50382},
+  "assignment_compliance": {"verified": 15, "partial": 1, "partial_requirement": "Processing-card provisioning"},
+  "numerical_reconstruction": {
+    "phase2_final_pools": 35,
+    "phase2_feasible_links": 1984,
+    "rrhs_per_layout": 1220,
+    "coverage_percent_by_pool_count": {"20": 100, "35": 100, "50": 100},
+    "stage5_assignment_rows_checked": 131760,
+    "reference_hour": "15:00",
+    "modeled_peak_hour": "17:00",
+    "adopted_hour": "17:00",
+    "peak_network_load_mbph": 448880,
+    "minimum_candidate_cover_certified": 20
+  },
+  "reproducibility": {
+    "frozen_phase2_files_match_git_head": true,
+    "phase2_csv_and_png_reproduction": "Byte-identical",
+    "phase2_workbook_reproduction": "Passed semantic verification",
+    "earlier_phase3_files_byte_identical": 58,
+    "final_report_files_byte_identical": 34,
+    "rendered_pngs_visually_reviewed": 25,
+    "report_csv_tables": 7
+  },
+  "corrected_defects": [
+    "Scenario exports omitted a designated reference hour outside the required and adoption hours",
+    "Regenerated reports retained obsolete hourly baseline scenario figures"
+  ],
+  "default_numerical_outputs_changed": false,
+  "limitations": [
+    "Traffic demand uses synthetic profiles",
+    "Processing-card estimates require a validated capacity model",
+    "Thesis-style figures were verified against the assignment descriptions",
+    "Comparisons involving K=20 combine site placement and pool count effects",
+    "Feasible backup links do not establish operational fault tolerance"
+  ],
+  "evidence": [
+    "engineering_audit.md",
+    "requirement_compliance.csv",
+    "independent_numerical_results.json",
+    "site_cover_dual_certificate.csv",
+    "figure_verification.json",
+    "phase2_from_30.json",
+    "phase2_from_40.json"
+  ]
+}

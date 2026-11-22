@@ -1,28 +1,30 @@
 # C-RAN Fronthaul Planning and BBU Pool Placement
 
-This project assigns remote radio heads (RRHs) to baseband unit (BBU) pools in the Barcelona metropolitan area. It tests consecutive pool counts to find the minimum feasible K in a deterministic, nested placement sequence, subject to distance and round-trip propagation delay limits.
+This project assigns remote radio heads (RRHs) to baseband unit (BBU) pools in the Barcelona metropolitan area. Phase 2 evaluates minimum-delay assignments on a nested farthest-first placement sequence. Phase 3 compares minimum delay, RRH-count balancing, and traffic-load balancing on three fixed layouts. The saved Phase 2 baseline covers all 1,220 RRHs with 35 pools and 1,984 feasible links.
 
 ![Study area in the Barcelona metropolitan area](scenario-map.png)
 
 Study bounds are `(1.815856, 41.186855, 2.133773, 41.532925)` in west, south, east, north order. Station records come from Spain's [Infoantenas portal](https://geoportal.minetur.gob.es/VCTEL/vcne.do).
 
-## Install and run
+## Environment and Phase 2 workflow
 
-Use Python 3.10 or later. Run these commands in PowerShell from the project directory:
+From the repository root in Windows PowerShell, create a virtual environment and select its interpreter:
 
 ```powershell
-py -3 -m pip install -r requirements.txt
-py -3 extract_infoantenas.py
-py -3 process_stations.py
-py -3 select_bbu_pools.py
-py -3 plot_bbu_results.py
+python -m venv .venv
+$plannerPython = '.\.venv\Scripts\python.exe'
+& $plannerPython -m pip install -r requirements-pool-scenarios.txt
 ```
 
-Extraction requires internet access. Skip extraction to reuse an existing raw CSV. If the processed dataset already reflects your scenario and traffic settings, start with pool selection.
+The audited environment uses Python 3.14.2, SciPy 1.18.1, and Matplotlib 3.11.2. The base dependencies in `requirements.txt` are sufficient for Phase 2 and Phase 3 Stages 2-4. The full dependency file adds SciPy for the K=20 site-cover solver and the independent covering certificate. Use the audited versions for byte-level comparison of the generated report and to reproduce a specific solver-selected placement.
 
-Install dependencies with the same interpreter used to run the scripts. Requirements are `matplotlib` for figures, `PyYAML` for configuration, and `openpyxl` for creating and reading the Excel workbook. **`openpyxl` is required during normal execution, even without tests.** A package installed in the project's `.venv` is not necessarily available to `py -3`.
+For the audited configuration, use a Windows checkout with Git `core.autocrlf=true` for the historical Phase 2 inputs. Select Python 3.14.2 before creating the environment and install the recorded numerical, rendering, and data packages:
 
-To use the project virtual environment, replace `py -3` in every command, including installation, with `.\.venv\Scripts\python.exe`. On macOS or Linux, use `python3`.
+```powershell
+& $plannerPython -m pip install -r requirements-pool-scenarios.txt 'numpy==2.5.5' 'scipy==1.18.1' 'matplotlib==3.11.2' 'Pillow==13.0.0' 'PyYAML==6.0.4' 'openpyxl==3.1.5'
+```
+
+The release workflow below starts from the saved Barcelona snapshot and runs offline after dependencies are installed. The live Infoantenas extractor requires network access. Its output can differ as portal records change. The base dependencies provide Matplotlib figures, PyYAML configuration, and openpyxl workbook support.
 
 | Script | Purpose | Output |
 | --- | --- | --- |
@@ -168,35 +170,77 @@ See the [final assignment map](results/min_delay_from_30/figures/min_delay_assig
 
 ## Command-line overrides
 
-To keep a separate run starting at 40 pools:
+To regenerate a Phase 2 run starting at 40 pools in temporary storage:
 
 ```powershell
-py -3 select_bbu_pools.py --candidate-pools 40 --results-dir results/min_delay_from_40
-py -3 plot_bbu_results.py --results-dir results/min_delay_from_40
+$phase2Scratch = Join-Path $env:TEMP ('cran-phase2-' + [guid]::NewGuid())
+& $plannerPython -B select_bbu_pools.py --candidate-pools 40 --results-dir $phase2Scratch
+& $plannerPython -B plot_bbu_results.py --results-dir $phase2Scratch
 ```
 
 Use the same results directory for selection and plotting. Processing accepts a positional raw CSV, `--output`, `--synthetic`, and `--seed`. Selection accepts a positional processed CSV. Plotting accepts `--figures-dir`. A custom processing input writes the configured processed filename beside that input unless `--output` is supplied.
 
-## Tests and result validation
+## Phase 3 model and assignments
 
-Run the offline tests:
+Phase 3 uses the frozen Phase 2 RRH population and the three sets of 24 hourly values in [phase3.yaml](phase3.yaml). Each profile is specified independently in megabytes per hour per RRH, abbreviated MBph. The existing mix comprises 249 residential, 379 office, and 592 mixed RRHs. The all-residential and all-office experiments apply the respective profile to every RRH. All curves are synthetic and configurable. The default existing-mix demand peaks at **17:00 at 448,880 MBph**. The instructor's designated reference is **15:00**.
+
+Let `F(r)` be the feasible pools for RRH `r`. Every RRH is assigned to exactly one pool in `F(r)`. The limits are distance at most **4.5 km** and propagation RTT strictly below **200 microseconds**. The model allows unlimited pool processing capacity.
+
+| Method | Deterministic assignment rule |
+| --- | --- |
+| Minimum delay | Choose the pool in `F(r)` with the smallest modeled RTT, equivalent to the shortest distance at the configured constant propagation speed. Break a tie by pool ID. |
+| RRH-count balancing | Place all single-option RRHs first. Process the remaining RRHs in ascending order of `len(F(r))`, breaking ties by RRH ID. For each RRH, minimize the current pool count `N(p)` over `F(r)` and immediately increment the selected count. |
+| Traffic-load balancing | Place all single-option RRHs first and accumulate their demand into the initial pool load. At hour `h`, order the remaining RRHs by ascending `len(F(r))`, descending demand `d(r,h)`, then RRH ID. Select the pool that minimizes `L(p,h) + d(r,h)` over `F(r)` and update its load immediately. |
+
+Both balancing methods break pool-selection ties by shorter feasible distance, then pool ID. These are greedy heuristics with local decisions. The theoretical hourly assignments measure how the chosen pools would change with demand. The default adoption policy uses the modeled existing-mix peak, then evaluates the adopted mapping with all 24 hourly demands. `reference_hour` and `traffic_balancing.adoption_policy` are distinct settings. An approved override can adopt the designated reference hour.
+
+### Experimental layouts and metrics
+
+| Layout | Placement | Coverage |
+| --- | --- | ---: |
+| Few, K=20 | Minimum set cover over the 819 frozen candidate coordinates. | 1,220/1,220 |
+| Normal, K=35 | Saved final Phase 2 sites, pool IDs, and feasible links. | 1,220/1,220 |
+| Many, K=50 | Fixed first 50 sites of the deterministic farthest-first sequence. | 1,220/1,220 |
+
+For K=20, the binary objective minimizes the sum of selected sites, subject to at least one feasible selected site for every RRH coordinate. SciPy's HiGHS solver returned matching primal and dual objectives of 20 within numerical tolerance. The independent audit also verified a fractional packing certificate with a lower bound above 19, and independently checked full coverage with the selected 20 sites. Both checks apply to this candidate set and link model.
+
+At K=35, count balancing reduced the largest pool count from 249 to 131, reassigned 414 RRHs (33.93%), and raised the RRH-count Jain index from 0.3632 to 0.5293. Mean assigned distance increased from 2.193 to 2.633 km. At the 17:00 peak, count balancing slightly exceeded traffic-load balancing on the traffic Jain index at K=35 and K=50. The [cross-layout table](results/phase3/final_report/tables/cross_layout_comparison.csv) records both fairness indices, load concentration, coverage, reassignment, mean and maximum RTT, and mean, maximum, and 95th-percentile assigned distance for each method. The Jain index for pool values `x` is `sum(x)^2 / (K * sum(x^2))`. Population standard deviation and coefficient of variation use all active pools. The zero-load convention is Jain 1 and coefficient of variation 0. Distance P95 uses nearest rank.
+
+### Source and result structure
+
+| Source under `phase3/` | Results under `results/phase3/` | Release scope |
+| --- | --- | --- |
+| `traffic.py`, `reporting.py`, and `__main__.py` | `traffic_model/` - profiles, network demand, and scenario curves. | Regenerated locally. |
+| `assignment.py`, `layouts.py`, `metrics.py`, and `count_balancing.py` | `count_balancing_k35/` - feasible count balancing, pool counts, and comparison metrics. | Regenerated locally. |
+| `traffic_balancing.py` | `traffic_balancing_k35/` - hourly snapshots, fixed adopted mapping, per-pool traffic, and sensitivity cases. | Regenerated locally. |
+| `pool_scenarios.py` | `pool_scenarios/` - placement and assignment experiments, feasible graphs, and input and solver manifest. | Regenerated locally. |
+| `final_report.py` and `final_report_data.py` | `final_report/` - [engineering summary](results/phase3/final_report/engineering_summary.md), 25 figures, seven tables, and a reporting manifest. | Committed academic deliverables. |
+| `verification.py` and `verification_figures.py` | `verification/` - [engineering audit](results/phase3/verification/engineering_audit.md), [requirement compliance](results/phase3/verification/requirement_compliance.csv), [verification summary](results/phase3/verification/verification_summary.json), and [site-cover certificate](results/phase3/verification/site_cover_dual_certificate.csv). | Four committed audit artifacts. Detailed numerical, figure, and Phase 2 audit JSON files can be regenerated locally. |
+
+## Reproduce and verify
+
+From a clean checkout, run the commands below from the repository root with the interpreter selected above. Run the four Phase 3 numerical stages before report generation and testing. Their local outputs supply the report, independent verifier, and regression fixtures. The numerical stages start from the committed Phase 2 baseline and the Phase 3 configuration. The Phase 2 validation commands write audit JSON to a separate temporary directory.
 
 ```powershell
-py -3 -m unittest discover -s tests -v
+$phase2AuditDir = Join-Path $env:TEMP ('cran-phase2-audits-' + [guid]::NewGuid())
+New-Item -ItemType Directory -Path $phase2AuditDir | Out-Null
+& $plannerPython -B tests/validate_phase_results.py --results-dir results/min_delay_from_30 --report (Join-Path $phase2AuditDir 'from_30.json')
+& $plannerPython -B tests/validate_phase_results.py --results-dir results/min_delay_from_40 --report (Join-Path $phase2AuditDir 'from_40.json')
+& $plannerPython -B -m phase3
+& $plannerPython -B -m phase3.count_balancing
+& $plannerPython -B -m phase3.traffic_balancing
+& $plannerPython -B -m phase3.pool_scenarios
+& $plannerPython -B -m phase3.final_report
+& $plannerPython -B -m phase3.verification
+& $plannerPython -B -m phase3.verification_figures
+& $plannerPython -B -m unittest discover -s tests -v
 ```
 
-Tests cover configuration, CLI overrides, traffic modes, consecutive-K searches, link limits, Excel tables, and figure generation. Network requests are mocked in the configuration tests.
+The independent numerical verifier reconstructs the feasible graphs, assignments, metrics, and K=20 lower bound. The independent figure verifier checks plotted values and compares a temporary report with the published bundle. The [engineering audit](results/phase3/verification/engineering_audit.md) documents the isolated replays and how to regenerate detailed evidence. Course PDFs in `task_references/`, virtual environments, caches, and release preparation files are local material.
 
-After selection and plotting, independently audit generated results:
+## Engineering limitations and academic follow-up
 
-```powershell
-py -3 tests/validate_phase_results.py
-```
-
-This audits the YAML-configured results directory and writes `results/validation/audit.json`. To audit another run:
-
-```powershell
-py -3 tests/validate_phase_results.py --results-dir results/min_delay_from_40 --report results/validation/audit_min_delay_from_40.json
-```
-
-The audit independently recalculates distances, feasible links, optimal assignments, coverage, category counts, and consecutive-K transitions. It verifies the Excel lists and summary totals, absence of workbook charts, and expected figure files.
+- The synthetic curves are illustrative. Calibrating Barcelona traffic requires approved demand measurements or a documented source model.
+- Processing-card provisioning is partially addressed. The report presents traffic demand in MBph. Complete card estimates require an approved workload conversion and effective card capacity model.
+- The K=20 certificate covers the specified 819 candidates and feasibility rules. Other physical deployment sites require separate analysis. K=20 changes placement as well as pool count, so comparisons involving that scenario combine both effects.
+- Great-circle distance and propagation RTT approximate fronthaul links. Deployment assessment requires actual fibre routes and equipment delay. Alternative feasible links indicate potential connectivity after a pool loss. Operational resilience also depends on route diversity, failover, and resources at the surviving pools.

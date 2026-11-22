@@ -1,0 +1,9 @@
+# Preserve the published Phase 3 checksums across Windows checkouts.
+/phase3.yaml text eol=lf
+/results/phase3/final_report/**/*.csv text eol=crlf
+/results/phase3/final_report/manifest.json text eol=crlf
+/results/phase3/final_report/engineering_summary.md text eol=crlf
+/results/phase3/verification/site_cover_dual_certificate.csv text eol=crlf
+/results/phase3/verification/engineering_audit.md text eol=lf
+/results/phase3/verification/requirement_compliance.csv text eol=lf
+/results/phase3/verification/verification_summary.json text eol=lf

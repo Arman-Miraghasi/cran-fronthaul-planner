@@ -28,3 +28,18 @@ env/
 .codex/
 .DS_Store
 Thumbs.db
+
+# Local course references and release preparation
+/task_references/
+/.release/
+
+# Regenerable Phase 3 simulation and verification outputs
+/results/phase3/traffic_model/
+/results/phase3/count_balancing_k35/
+/results/phase3/traffic_balancing_k35/
+/results/phase3/pool_scenarios/
+/results/phase3/final_report/tmp*/
+/results/phase3/verification/figure_verification.json
+/results/phase3/verification/independent_numerical_results.json
+/results/phase3/verification/phase2_from_30.json
+/results/phase3/verification/phase2_from_40.json
