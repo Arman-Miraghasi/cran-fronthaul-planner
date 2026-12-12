@@ -260,3 +260,18 @@ python -m phase3.final_report
 The Task 5 inputs come from [the Task 3 report data](https://github.com/MRTRauf/5GPLAN---ASG-1/tree/6c2369a/task3/phase3). We use the calibrated hourly profiles in `traffic_model/metadata.json` and the candidate IDs in `pool_scenarios/few_k20/active_pools.csv` in pool order. Several sets of 20 sites can cover the same area. Keeping the original sites makes the comparison repeatable. Without `--few-sites`, the solver selects a cover as before.
 
 Check `results/phase3/final_report/tables/cross_layout_comparison.csv`. The peak is 15:00 with 29,793,728 MB/h. All nine cases serve 1,220 RRHs. For 35 pools, traffic balancing changes 431 assignments relative to minimum delay.
+
+## Task 6 — Multiplexing gain
+
+Run from the repository root with the same dependencies as Task 5.
+
+```sh
+python -m phase3.multiplexing
+python -m unittest discover -s tests -p 'test_multiplexing.py'
+```
+
+This command reads the saved Phase 2 population, `task5.yaml` and `task5_k20.txt`. It rebuilds all three layouts and the MD, CB and TB assignments in memory. It does not overwrite Task 5. Use `--output PATH` for another destination.
+
+[Task 6 results](results/task6/) include network and pool summaries, the final MG mapping, a move log and two plots. All loads are MB/h in the CSV files. Each assignment stays fixed for 24 hours. Following Monteiro (2016), equations 3.20–3.21, the network gain divides the sum of individual peaks by the sum of pool peaks. The gap is the latter sum minus the simultaneous network peak.
+
+MG is our local search starting from TB. Each step selects the feasible single move with the largest positive reduction in the sum of pool peaks. Ties prefer a shorter distance change, then descending record and destination IDs. Each pool stays active and the largest pool peak cannot exceed its original TB value. The search stops when no single move improves the result. A zero gap certifies the best possible network gain for these inputs. Other inputs may leave a positive gap.
