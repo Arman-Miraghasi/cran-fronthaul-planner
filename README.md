@@ -244,3 +244,19 @@ The independent numerical verifier reconstructs the feasible graphs, assignments
 - Processing-card provisioning is partially addressed. The report presents traffic demand in MBph. Complete card estimates require an approved workload conversion and effective card capacity model.
 - The K=20 certificate covers the specified 819 candidates and feasibility rules. Other physical deployment sites require separate analysis. K=20 changes placement as well as pool count, so comparisons involving that scenario combine both effects.
 - Great-circle distance and propagation RTT approximate fronthaul links. Deployment assessment requires actual fibre routes and equipment delay. Alternative feasible links indicate potential connectivity after a pool loss. Operational resilience also depends on route diversity, failover, and resources at the surviving pools.
+
+## Task 5 — Load balancing
+
+Use these commands in a separate clean checkout with the pool scenario dependencies installed. They regenerate results under `results/phase3/`, including the tracked example report. The default `phase3.yaml` remains the 17:00 example.
+
+```sh
+python -m phase3 --config task5.yaml
+python -m phase3.count_balancing
+python -m phase3.traffic_balancing --config task5.yaml
+python -m phase3.pool_scenarios --config task5.yaml --few-sites task5_k20.txt
+python -m phase3.final_report
+```
+
+The Task 5 inputs come from [the Task 3 report data](https://github.com/MRTRauf/5GPLAN---ASG-1/tree/6c2369a/task3/phase3). We use the calibrated hourly profiles in `traffic_model/metadata.json` and the candidate IDs in `pool_scenarios/few_k20/active_pools.csv` in pool order. Several sets of 20 sites can cover the same area. Keeping the original sites makes the comparison repeatable. Without `--few-sites`, the solver selects a cover as before.
+
+Check `results/phase3/final_report/tables/cross_layout_comparison.csv`. The peak is 15:00 with 29,793,728 MB/h. All nine cases serve 1,220 RRHs. For 35 pools, traffic balancing changes 431 assignments relative to minimum delay.

@@ -1,0 +1,15 @@
+# Task 5. Values run from 00:00 to 23:00 for each RRH.
+unit: MBph
+curve_source: {status: calibrated_measurement_based, description: 'Digitized LTE DL+UL traffic
+    profiles from the 2016 Porto thesis, calibrated using CNMC Spain 2026T2 statistics.', scale: Per-RRH
+    hourly traffic in MB. Common calibration factor 42.86322934. Modeled rather than directly
+    measured Barcelona traffic.}
+reference_hour: {policy: designated, designated_hour: 15}
+traffic_balancing: {adoption_policy: modeled_peak}
+profiles:
+  residential: [24166, 20694, 15212, 10630, 7540, 6082, 5178, 5697, 8954, 11496, 14051, 16082,
+    17111, 18221, 19233, 19558, 19987, 21432, 23223, 23172, 23806, 24844, 26069, 26237]
+  office: [14196, 12846, 9421, 8281, 6665, 5915, 5109, 5491, 9897, 15542, 20304, 22713, 22726,
+    22349, 23755, 24814, 23806, 22396, 20471, 18114, 16318, 15928, 15615, 15276]
+  mixed: [25285, 21903, 18461, 14085, 10604, 8097, 7548, 7848, 12216, 17664, 20754, 22932, 24381,
+    24462, 25838, 26215, 25478, 25499, 25658, 24989, 25036, 25598, 26228, 25859]

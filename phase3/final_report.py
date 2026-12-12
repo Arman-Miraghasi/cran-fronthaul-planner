@@ -156,7 +156,7 @@ def baseline_figures(artifacts, item, curves, totals, reference, peak):
     line_figure(artifacts, "baseline/rrh_traffic_profiles.png", "profiles", "Hourly traffic profiles per RRH",
                 [(profile.title(), color, [curves[profile, hour] for hour in HOUR_LABELS])
                  for profile, color in zip(("residential", "office", "mixed"), SCENARIO_COLORS)],
-                "Traffic per RRH (MBph)", "Three independently specified synthetic profiles")
+                "Traffic per RRH (MBph)", "Three hourly traffic profiles")
     line_figure(artifacts, "baseline/network_daily_traffic.png", "network", "Total network traffic over 24 hours",
                 [("Existing profile mix", "#167757", [totals[EXISTING_MIX, hour] for hour in HOUR_LABELS])],
                 "Total traffic (MBph)", "Synthetic demand summed across all 1,220 RRHs", peak, reference)
@@ -205,7 +205,7 @@ def layout_figures(artifacts, layouts, reference, peak, adoption):
                     ("layout", "method", "distance_interval_km", "assigned_rrhs"), histograms)
     artifacts.table("mean_hourly_pool_loads", ("daily_mean",), "Arithmetic means of 24 hourly pool loads under fixed mappings.",
                     ("layout", "method", "pool_id", "mean_hourly_load_mbph"), means)
-    artifacts.table("traffic_balancing_sensitivity", ("sensitivity",), "Independently balanced synthetic profile scenarios at the reference hour.",
+    artifacts.table("traffic_balancing_sensitivity", ("sensitivity",), "Independently balanced traffic scenarios at the reference hour.",
                     ("layout", "hour", "traffic_scenario", "pool_id", "load_mbph"), sensitivity_rows)
 
 
@@ -259,7 +259,7 @@ def write_report(artifacts, manifest, cross, peak, reference, adoption, total):
         f"{manifest['distinct_candidate_sites']} candidate coordinates. Each link has a maximum distance of "
         f"{manifest['constraints']['max_distance_km_inclusive']:g} km and a propagation RTT strictly below "
         f"{manifest['constraints']['max_rtt_us_exclusive']:g} microseconds. Pool processing is unlimited in the assignment model.",
-        "", f"The reference hour is {reference}. The synthetic existing-mix demand peaks at {peak} ({total:,.0f} MBph). "
+        "", f"The reference hour is {reference}. The existing-mix demand peaks at {peak} ({total:,.0f} MBph). "
         f"The traffic-balancing mapping is adopted at {adoption} and held fixed for 24 hours. The reassignment table compares "
         "separately computed theoretical mappings. Per-pool 24-hour means are the arithmetic means of the 24 hourly loads on fixed mappings.",
         "", "## Assignment methods", "",
@@ -297,10 +297,10 @@ def write_report(artifacts, manifest, cross, peak, reference, adoption, total):
                      f"{float(baseline['mean_distance_km']):.3f} to {float(traffic['mean_distance_km']):.3f} km. "
                      f"Count balancing reassigned {count['reassigned_rrhs']} RRHs and traffic balancing reassigned {traffic['reassigned_rrhs']}.")
     lines.extend(("", "## Interpretation and limitations", "",
-                  "The 20-pool case uses an independently optimized candidate-site cover. The normal case reuses the final Phase 2 layout. "
+                  "The 20-pool case uses a candidate-site cover. The normal case reuses the final Phase 2 layout. "
                   "The 50-pool case uses a fixed farthest-first prefix. Comparisons involving the 20-pool case combine site placement and pool count. "
                   "Alternative links indicate modeled coverage options. Operational resilience also depends on route independence, spare processing resources, and failover.",
-                  "", "Traffic inputs are illustrative synthetic curves. MBph expresses hourly demand. Processing-card provisioning requires an approved conversion and equipment model. "
+                  "", "Traffic inputs are modeled hourly profiles. MBph expresses hourly demand. Processing-card provisioning requires an approved conversion and equipment model. "
                   "The daily network, assigned-distance, and mean-pool-load plots follow the assignment's written descriptions of thesis Figures 4.21, 4.3, and 4.4. "
                   "See the requirement checklist for the mapping to assignment pages 1 and 2 and Stage 5B.",
                   "", "## Figures and tables", ""))

@@ -19,7 +19,7 @@ from settings import (
 
 from .assignment import balance_rrh_counts, balance_traffic_load
 from .count_balancing import BASELINE
-from .layouts import build_fixed_layout, farthest_first_sites, load_k35_layout, minimum_cover_sites, saved_pool_sites
+from .layouts import make_pool_sites, build_fixed_layout, farthest_first_sites, load_k35_layout, minimum_cover_sites, saved_pool_sites
 from .metrics import summarize_traffic
 from .reporting import write_csv
 from .traffic import COMPARISON_HOURS, HOURS, SCENARIOS, UNIT, hour_label, load_traffic_model, read_traffic_rrhs
@@ -32,16 +32,27 @@ OUTPUT_DIR = PROJECT_DIR / "results" / "phase3" / "pool_scenarios"
 SUMMARY_KEY = ("layout", "k", "traffic_scenario", "hour", "method")
 
 
-def experiment_layouts(baseline, rrhs):
+def experiment_layouts(baseline, rrhs, few_site_file=None):
     normal = load_k35_layout(baseline)
     normal_sites = saved_pool_sites(baseline, normal)
     # Check distinct saved sites when reusing the original graph and pool IDs.
     if len({site.point for site in normal_sites}) != 35:
         raise ValueError("NORMAL must use 35 distinct locations.")
-    few_sites, solver = minimum_cover_sites(rrhs, 20)
+    if few_site_file is None:
+        few_sites, solver = minimum_cover_sites(rrhs, 20)
+        placement = "minimum_candidate_site_cover"
+    else:
+        # Keep the published pool order when the solver has several optimal covers.
+        ids = few_site_file.read_text(encoding="utf-8").splitlines()
+        records = {rrh.record_id: rrh for rrh in rrhs}
+        if len(set(ids)) != 20 or len(ids) != 20 or not set(ids) <= records.keys():
+            raise ValueError("Expected 20 distinct RRH candidate IDs for the fixed layout.")
+        few_sites = make_pool_sites(records[key] for key in ids)
+        solver = None
+        placement = "fixed_candidate_sites"
     many_sites = farthest_first_sites(rrhs, 50)
     return (
-        ("few", few_sites, build_fixed_layout(rrhs, few_sites), "minimum_candidate_site_cover", solver),
+        ("few", few_sites, build_fixed_layout(rrhs, few_sites), placement, solver),
         ("normal", normal_sites, normal, "saved_phase2_final", None),
         ("many", many_sites, build_fixed_layout(rrhs, many_sites), "fixed_farthest_first_prefix", None),
     )
@@ -150,14 +161,14 @@ def run_layout(output, name, sites, layout, demands, network, adoption, hours):
     return summaries
 
 
-def export_pool_scenarios(baseline: Path, config: Path, output_dir: Path):
+def export_pool_scenarios(baseline: Path, config: Path, output_dir: Path, few_site_file=None):
     rrhs = read_traffic_rrhs(baseline / RRHS_FILE)
     candidate_count = len(candidate_indices(rrhs))
     if (len(rrhs), candidate_count) != (1220, 819):
         raise ValueError(f"Expected 1,220 RRHs and 819 distinct candidates; found {len(rrhs)} and {candidate_count}.")
     model = load_traffic_model(config)
     demands, network, peak, adoption, hours = prepare_demand(model, rrhs, homogeneous_all_hours=True)
-    experiments = experiment_layouts(baseline, rrhs)
+    experiments = experiment_layouts(baseline, rrhs, few_site_file)
     manifest = {
         "inputs": {
             "baseline_directory": baseline.name,
@@ -212,9 +223,10 @@ def export_pool_scenarios(baseline: Path, config: Path, output_dir: Path):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, default=PROJECT_DIR / "phase3.yaml")
+    parser.add_argument("--few-sites", type=Path, help="Reuse 20 candidate IDs in pool order, one ID per line.")
     args = parser.parse_args()
     try:
-        manifest = export_pool_scenarios(BASELINE, args.config, OUTPUT_DIR)
+        manifest = export_pool_scenarios(BASELINE, args.config, OUTPUT_DIR, args.few_sites)
     except (OSError, ValueError, OverflowError, csv.Error, yaml.YAMLError) as error:
         parser.exit(1, f"Pool scenario experiment failed. {error}\n")
     for name, result in manifest["layouts"].items():
