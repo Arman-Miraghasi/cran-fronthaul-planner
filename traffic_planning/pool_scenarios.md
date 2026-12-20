@@ -1,6 +1,6 @@
-# Stage 5A pool scenarios
+# Pool layout scenarios
 
-Install the experiment dependencies with `python -m pip install -r requirements.txt`, then run `python -m phase3.pool_scenarios`. The command reads `results/min_delay_from_30/` and `phase3.yaml`. Use `--config` to select another Phase 3 traffic YAML. It writes numerical results under `results/phase3/pool_scenarios/`. The default reuses the published 20 sites in pool order. Pass --solve-few to select an optimal cover using SciPy.
+Install the experiment dependencies with `python -m pip install -r requirements.txt`, then run `python -m traffic_planning.pool_scenarios`. The command reads `results/min_delay_from_30/` and `traffic_profiles.yaml`. Use `--config` to select another traffic profile configuration. It writes numerical results under `results/traffic_planning/pool_scenarios/`. The default reuses the published 20 sites in pool order. Pass `--solve-few` to select an optimal cover using SciPy.
 
 ## Layouts and coverage
 
@@ -10,7 +10,7 @@ NORMAL uses the saved final Phase 2 sites, IDs, edges, and minimum-delay mapping
 
 ## Published results
 
-The calibrated existing-mix demand peaks at 15:00 at 29,793,728 MBph. All nine layout and assignment combinations cover 1,220 RRHs. The 20-pool layout changes placement as well as pool count. The comparison table gives fairness, reassignment, peak load, distance and latency for each case. [Cross-layout comparison](../results/phase3/final_report/tables/cross_layout_comparison.csv)
+The calibrated existing-mix demand peaks at 15:00 at 29,793,728 MBph. All nine layout and assignment combinations cover 1,220 RRHs. The 20-pool layout changes placement as well as pool count. The comparison table gives fairness, reassignment, peak load, distance and latency for each case. [Cross-layout comparison](../results/traffic_planning/load_report/tables/cross_layout_comparison.csv)
 
 ## Tables and manifest
 

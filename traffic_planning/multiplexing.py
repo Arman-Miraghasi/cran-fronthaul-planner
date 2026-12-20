@@ -176,11 +176,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, default=TRAFFIC_CONFIG)
     parser.add_argument("--few-sites", type=Path, default=PUBLISHED_FEW_SITES)
-    parser.add_argument("--output", type=Path, default=PROJECT_DIR / "results" / "task6")
+    parser.add_argument("--output", type=Path, default=PROJECT_DIR / "results" / "multiplexing")
     args = parser.parse_args()
     summary, pools = run(args.output, config=args.config, few_sites=args.few_sites)
     plot(args.output, summary, pools)
-    print(f"Wrote Task 6 results to {args.output}")
+    print(f"Wrote multiplexing results to {args.output}")
 
 
 if __name__ == "__main__":

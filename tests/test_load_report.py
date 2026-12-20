@@ -10,9 +10,9 @@ from tempfile import TemporaryDirectory
 
 from PIL import Image
 
-from phase3.count_balancing import BASELINE
-from phase3.final_report import DPI, REQUIREMENTS
-from phase3.final_report_data import METHODS, check_pool_traffic, load_report_data
+from traffic_planning.count_balancing import BASELINE
+from traffic_planning.load_report import DPI, REQUIREMENTS
+from traffic_planning.load_report_data import METHODS, check_pool_traffic, load_report_data
 from planner import export_load_study
 
 
@@ -29,7 +29,7 @@ class FinalReportTests(unittest.TestCase):
         cls.results = Path(temporary.name)
         baseline = cls.results / BASELINE.name
         copytree(BASELINE, baseline)
-        cls.output = cls.results / "phase3/final_report"
+        cls.output = cls.results / "traffic_planning/load_report"
         cls.stale = cls.output / "baseline/scenario_loads_0000.png"
         cls.stale.parent.mkdir(parents=True)
         cls.stale.write_bytes(b"Obsolete reference-hour figure from a previous report")

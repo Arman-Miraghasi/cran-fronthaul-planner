@@ -1,4 +1,4 @@
-"""Run the FEW, NORMAL and MANY experiments with python -m phase3.pool_scenarios."""
+"""Run the FEW, NORMAL and MANY experiments with python -m traffic_planning.pool_scenarios."""
 
 import argparse
 import csv
@@ -29,7 +29,7 @@ from .traffic_balancing import (
     prepare_demand, write_hourly_changes,
 )
 
-OUTPUT_DIR = PROJECT_DIR / "results" / "phase3" / "pool_scenarios"
+OUTPUT_DIR = PROJECT_DIR / "results" / "traffic_planning" / "pool_scenarios"
 SUMMARY_KEY = ("layout", "k", "traffic_scenario", "hour", "method")
 
 
@@ -54,7 +54,7 @@ def experiment_layouts(baseline, rrhs, few_site_file=None):
     many_sites = farthest_first_sites(rrhs, 50)
     return (
         ("few", few_sites, build_fixed_layout(rrhs, few_sites), placement, solver),
-        ("normal", normal_sites, normal, "saved_phase2_final", None),
+        ("normal", normal_sites, normal, "saved_minimum_delay_layout", None),
         ("many", many_sites, build_fixed_layout(rrhs, many_sites), "fixed_farthest_first_prefix", None),
     )
 
@@ -178,7 +178,7 @@ def export_pool_scenarios(baseline: Path, config: Path, output_dir: Path, few_si
                 for file in (RRHS_FILE, POOLS_FILE, ASSIGNMENTS_FILE, FEASIBLE_LINKS_FILE)
             },
             "traffic_config_sha256": sha256(config.read_bytes()).hexdigest(),
-            "phase2_config_sha256": sha256(CONFIG_FILE.read_bytes()).hexdigest(),
+            "planning_config_sha256": sha256(CONFIG_FILE.read_bytes()).hexdigest(),
             "traffic_config": yaml.safe_load(config.read_text(encoding="utf-8")),
         },
         "rrh_count": len(rrhs), "distinct_candidate_sites": candidate_count, "configured_rrh_seed": DEFAULT_SEED,

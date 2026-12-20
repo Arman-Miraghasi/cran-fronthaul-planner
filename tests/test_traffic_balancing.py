@@ -13,12 +13,13 @@ from tempfile import TemporaryDirectory
 
 import yaml
 
-from phase3.assignment import Connection, balance_rrh_counts, balance_traffic_load
-from phase3.layouts import load_k35_layout
-from phase3.metrics import changed_rrh_ids, pool_traffic_loads, summarize_traffic
-from phase3.traffic import COMPARISON_HOURS, HOURS, find_peak_hour, hour_label, load_traffic_model, read_traffic_rrhs
-from phase3.traffic_balancing import BASELINE, export_traffic_balancing, prepare_demand
-from settings import PROJECT_DIR, RRHS_FILE
+from traffic_planning import TRAFFIC_CONFIG
+from traffic_planning.assignment import Connection, balance_rrh_counts, balance_traffic_load
+from traffic_planning.layouts import load_k35_layout
+from traffic_planning.metrics import changed_rrh_ids, pool_traffic_loads, summarize_traffic
+from traffic_planning.traffic import COMPARISON_HOURS, HOURS, find_peak_hour, hour_label, load_traffic_model, read_traffic_rrhs
+from traffic_planning.traffic_balancing import BASELINE, export_traffic_balancing, prepare_demand
+from settings import RRHS_FILE
 
 
 def read_rows(path):
@@ -95,7 +96,7 @@ class TrafficBalancingRunTests(unittest.TestCase):
         cls.addClassCleanup(directory.cleanup)
         cls.temp = Path(directory.name)
         cls.output = cls.temp / "default"
-        cls.config = PROJECT_DIR / "tests/fixtures/synthetic_traffic.yaml"
+        cls.config = TRAFFIC_CONFIG
         cls.model = load_traffic_model(cls.config)
         cls.layout = load_k35_layout(BASELINE)
         cls.rrhs = {rrh.record_id: rrh for rrh in read_traffic_rrhs(BASELINE / RRHS_FILE)}

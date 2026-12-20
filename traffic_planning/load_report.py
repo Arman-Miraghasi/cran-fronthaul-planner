@@ -1,4 +1,4 @@
-"""Generate Stage 5B figures and tables with python -m phase3.final_report."""
+"""Generate the traffic-balancing figures and tables with python -m traffic_planning.load_report."""
 
 import argparse
 import csv
@@ -12,7 +12,7 @@ from matplotlib.ticker import MaxNLocator, StrMethodFormatter
 from plot_bbu_results import plt, style_axes
 from settings import PROJECT_DIR
 
-from .final_report_data import (
+from .load_report_data import (
     DISTANCE_BINS,
     HOUR_LABELS,
     LAYOUTS,
@@ -24,7 +24,7 @@ from .traffic import COMPARISON_HOURS, hour_label
 from .traffic_balancing import EXISTING_MIX, METHOD_LABELS
 
 RESULTS = PROJECT_DIR / "results"
-OUTPUT = RESULTS / "phase3" / "final_report"
+OUTPUT = RESULTS / "traffic_planning" / "load_report"
 DPI = 300
 METHOD_COLORS = ("#17678D", "#A35113", "#167757")
 SCENARIO_ORDER = ("all_residential", "all_office", EXISTING_MIX)

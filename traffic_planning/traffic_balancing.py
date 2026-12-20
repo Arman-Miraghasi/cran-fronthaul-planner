@@ -1,4 +1,4 @@
-"""Run the fixed K=35 traffic experiment with python -m phase3.traffic_balancing."""
+"""Run the fixed K=35 traffic experiment with python -m traffic_planning.traffic_balancing."""
 
 import argparse
 import csv
@@ -25,7 +25,7 @@ from .metrics import changed_rrh_ids, pool_counts, pool_traffic_loads, summarize
 from .reporting import plot_traffic_comparison, write_csv
 from .traffic import COMPARISON_HOURS, HOURS, SCENARIOS, UNIT, find_peak_hour, hour_label, load_traffic_model, read_traffic_rrhs
 
-OUTPUT_DIR = PROJECT_DIR / "results" / "phase3" / "traffic_balancing_k35"
+OUTPUT_DIR = PROJECT_DIR / "results" / "traffic_planning" / "traffic_balancing_k35"
 EXISTING_MIX = "existing_mix"
 METHOD_LABELS = {
     "minimum_delay": "Minimum delay",

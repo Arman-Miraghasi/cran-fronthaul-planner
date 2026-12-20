@@ -1,4 +1,4 @@
-"""Write Phase 3 traffic tables, provenance, and figures."""
+"""Write hourly traffic tables, provenance, and figures."""
 
 import csv
 import json

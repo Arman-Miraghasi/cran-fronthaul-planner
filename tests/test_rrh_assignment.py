@@ -12,10 +12,10 @@ from tempfile import TemporaryDirectory
 from select_bbu_pools import FEASIBLE_LINKS_FILE, fits_link_limits
 from settings import ASSIGNMENTS_FILE, POOLS_FILE, RRHS_FILE
 
-from phase3.assignment import Connection, balance_rrh_counts
-from phase3.count_balancing import BASELINE, export_count_balancing
-from phase3.layouts import FixedLayout, load_final_layout
-from phase3.metrics import pool_counts, summarize_counts
+from traffic_planning.assignment import Connection, balance_rrh_counts
+from traffic_planning.count_balancing import BASELINE, export_count_balancing
+from traffic_planning.layouts import FixedLayout, load_final_layout
+from traffic_planning.metrics import pool_counts, summarize_counts
 
 
 def connection(pool_id, distance):

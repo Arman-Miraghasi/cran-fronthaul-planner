@@ -9,11 +9,12 @@ from math import asin, cos, fsum, radians, sin, sqrt
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from phase3.assignment import Connection, balance_rrh_counts, balance_traffic_load
-from phase3.pool_scenarios import BASELINE, export_pool_scenarios
-from phase3.traffic import HOURS, hour_label, load_traffic_model, read_traffic_rrhs
+from traffic_planning import TRAFFIC_CONFIG
+from traffic_planning.assignment import Connection, balance_rrh_counts, balance_traffic_load
+from traffic_planning.pool_scenarios import BASELINE, export_pool_scenarios
+from traffic_planning.traffic import HOURS, hour_label, load_traffic_model, read_traffic_rrhs
 from select_bbu_pools import candidate_indices, farthest_first
-from settings import EARTH_RADIUS_KM, PROJECT_DIR, RRHS_FILE
+from settings import EARTH_RADIUS_KM, RRHS_FILE
 
 
 def rows(path):
@@ -32,7 +33,7 @@ class PoolScenarioTests(unittest.TestCase):
         cls.addClassCleanup(temporary.cleanup)
         cls.root = Path(temporary.name)
         cls.output = cls.root / "first"
-        cls.config = PROJECT_DIR / "tests/fixtures/synthetic_traffic.yaml"
+        cls.config = TRAFFIC_CONFIG
         cls.manifest = export_pool_scenarios(BASELINE, cls.config, cls.output)
         cls.rrhs = read_traffic_rrhs(BASELINE / RRHS_FILE)
         cls.model = load_traffic_model(cls.config)

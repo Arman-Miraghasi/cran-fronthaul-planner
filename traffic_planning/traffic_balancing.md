@@ -1,14 +1,14 @@
-# Stage 4 traffic-load balancing
+# Traffic-load balancing
 
-Run `python -m phase3.traffic_balancing` to compare assignments on the final 35-pool layout in `results/min_delay_from_30/`. The runner validates the saved links against Phase 2 geometry and uses the same active pools and feasible edges for all three methods. The `--config` option accepts an alternative traffic YAML file.
+Run `python -m traffic_planning.traffic_balancing` to compare assignments on the final 35-pool layout in `results/min_delay_from_30/`. The runner validates the saved links against Phase 2 geometry and uses the same active pools and feasible edges for all three methods. The `--config` option accepts an alternative traffic YAML file.
 
 The traffic heuristic assigns every single-option RRH first. It orders the other RRHs by ascending feasible option count, descending hourly demand, and ascending `record_id`. For each RRH it picks the feasible pool with the lowest projected load, breaking ties by shortest distance and then ascending `pool_id`. RTT is checked when constructing the feasible graph and grows with distance at the configured propagation speed. Load is updated immediately after each decision. This deterministic greedy procedure makes local choices and has no guarantee of a global optimum. Pool processing capacity is unlimited.
 
-The experiment independently balances 08:00, 15:00, 21:00, and the modeled peak of the existing RRH profile mix, using the earliest hour to break peak ties. `traffic_balancing.adoption_policy` defaults to `modeled_peak`. Set `designated_reference`, which adopts the configured designated hour and adds it to the analysis if necessary. The `reference_hour` section still controls Stage 2 reporting. Stage 4 evaluates the adopted mapping for 24 hours with the same pool for each RRH throughout. The homogeneous cases use this same comparison hour and run the traffic algorithm with uniform residential or office demand. Their delay and count mappings match the existing-mix baselines.
+The experiment independently balances 08:00, 15:00, 21:00, and the modeled peak of the existing RRH profile mix, using the earliest hour to break peak ties. `traffic_balancing.adoption_policy` defaults to `modeled_peak`. Set `designated_reference`, which adopts the configured designated hour and adds it to the analysis if necessary. The `reference_hour` section still controls traffic model reporting. The experiment evaluates the adopted mapping for 24 hours with the same pool for each RRH throughout. The homogeneous cases use this same comparison hour and run the traffic algorithm with uniform residential or office demand. Their delay and count mappings match the existing-mix baselines.
 
 ## Output schemas
 
-Files are written under `results/phase3/traffic_balancing_k35/`. Hours are `HH:00` and pool and RRH references use the Phase 2 IDs. Columns ending in `_mbph` are in MB per hour.
+Files are written under `results/traffic_planning/traffic_balancing_k35/`. Hours are `HH:00` and pool and RRH references use the Phase 2 IDs. Columns ending in `_mbph` are in MB per hour.
 
 | File | Row key and fields |
 | --- | --- |
@@ -24,4 +24,4 @@ Files are written under `results/phase3/traffic_balancing_k35/`. Hours are `HH:0
 | `traffic_balancing_metadata.json` | Input hashes, curve provenance, link limits, reference and adoption policies, modeled peak, and calculation conventions. |
 | `pool_traffic_comparison.png` and `traffic_fairness_comparison.png` | Per-pool loads at adoption and traffic fairness for each existing-mix analysis hour, respectively. |
 
-Report dispersion across all active pools, including zero-load pools, using population standard deviation and coefficient of variation (standard deviation divided by mean). An all-zero load vector is assigned a traffic Jain index of 1 and a traffic coefficient of variation of 0. The 95th percentile uses nearest rank on assigned-link distance. The traffic conservation fields compare total assigned pool load against the sum of all RRH demand and record the residual in MBph. The default YAML documents the calibrated profiles used by Tasks 5 and 6.
+Report dispersion across all active pools, including zero-load pools, using population standard deviation and coefficient of variation (standard deviation divided by mean). An all-zero load vector is assigned a traffic Jain index of 1 and a traffic coefficient of variation of 0. The 95th percentile uses nearest rank on assigned-link distance. The traffic conservation fields compare total assigned pool load against the sum of all RRH demand and record the residual in MBph. The default YAML documents the calibrated profiles used for load balancing and multiplexing.

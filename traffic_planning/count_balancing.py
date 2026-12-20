@@ -1,4 +1,4 @@
-"""Run the RRH-count comparison with python -m phase3.count_balancing."""
+"""Run the RRH-count comparison with python -m traffic_planning.count_balancing."""
 
 import argparse
 import csv
@@ -27,7 +27,7 @@ from .metrics import pool_counts, summarize_counts
 from .reporting import write_csv
 
 BASELINE = PROJECT_DIR / "results" / "min_delay_from_30"
-OUTPUT_DIR = PROJECT_DIR / "results" / "phase3" / "count_balancing_k35"
+OUTPUT_DIR = PROJECT_DIR / "results" / "traffic_planning" / "count_balancing_k35"
 
 
 def plot_pool_counts(path, minimum_delay, balanced):

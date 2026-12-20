@@ -1,4 +1,4 @@
-"""Verify hourly demand, profile provenance, and reproducible Phase 3 exports."""
+"""Verify hourly demand, profile provenance, and reproducible traffic model exports."""
 
 import csv
 import json
@@ -10,15 +10,16 @@ from tempfile import TemporaryDirectory
 
 import yaml
 
-from phase3.reporting import export_traffic_model
-from phase3.traffic import HOURS, find_peak_hour, load_traffic_model, read_traffic_rrhs
-from settings import MIN_DELAY_RESULTS_DIR, PROJECT_DIR, RRHS_FILE
+from traffic_planning import TRAFFIC_CONFIG
+from traffic_planning.reporting import export_traffic_model
+from traffic_planning.traffic import HOURS, find_peak_hour, load_traffic_model, read_traffic_rrhs
+from settings import MIN_DELAY_RESULTS_DIR, RRHS_FILE
 
 
 class TrafficModelTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.config_path = PROJECT_DIR / "tests/fixtures/synthetic_traffic.yaml"
+        cls.config_path = TRAFFIC_CONFIG
         cls.config = yaml.safe_load(cls.config_path.read_text(encoding="utf-8"))
         cls.model = load_traffic_model(cls.config_path)
         cls.scenario_path = MIN_DELAY_RESULTS_DIR / RRHS_FILE

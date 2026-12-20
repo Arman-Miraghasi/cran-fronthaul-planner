@@ -1,4 +1,4 @@
-"""Generate hourly traffic model results with python -m phase3."""
+"""Generate hourly traffic model results with python -m traffic_planning."""
 
 import argparse
 import csv
@@ -17,7 +17,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, default=TRAFFIC_CONFIG)
     args = parser.parse_args()
-    output = PROJECT_DIR / "results" / "phase3" / "traffic_model"
+    output = PROJECT_DIR / "results" / "traffic_planning" / "traffic_model"
     try:
         model = load_traffic_model(args.config)
         metadata = export_traffic_model(model, MIN_DELAY_RESULTS_DIR / RRHS_FILE, output)

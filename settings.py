@@ -1,4 +1,4 @@
-"""Load shared pipeline settings from config.yaml; edit the YAML file to configure."""
+"""Load shared pipeline settings from planning_config.yaml; edit the YAML file to configure."""
 
 from math import isclose, isfinite
 from pathlib import Path
@@ -6,12 +6,12 @@ from pathlib import Path
 import yaml
 
 PROJECT_DIR = Path(__file__).resolve().parent
-CONFIG_FILE = PROJECT_DIR / "config.yaml"
+CONFIG_FILE = PROJECT_DIR / "planning_config.yaml"
 
 with CONFIG_FILE.open(encoding="utf-8") as handle:
     _settings = yaml.safe_load(handle)
 if not isinstance(_settings, dict):
-    raise ValueError("config.yaml must contain a mapping of configuration sections.")
+    raise ValueError("planning_config.yaml must contain a mapping of configuration sections.")
 
 
 def _project_path(value):
@@ -27,7 +27,7 @@ def _filename(value):
         or value in {".", ".."}
         or any(separator in value for separator in ("/", "\\", ":"))
     ):
-        raise ValueError(f"Expected a plain output filename in config.yaml: {value!r}")
+        raise ValueError(f"Expected a plain output filename in planning_config.yaml: {value!r}")
     return value
 
 
@@ -142,7 +142,7 @@ ASSIGNMENTS_FILE = _filename(_paths["assignments_file"])
 COMPARISON_FILE = _filename(_paths["comparison_file"])
 RESULTS_FILES = (RRHS_FILE, POOLS_FILE, ASSIGNMENTS_FILE, COMPARISON_FILE)
 if len(set(RESULTS_FILES)) != len(RESULTS_FILES):
-    raise ValueError("The four result CSV filenames in config.yaml must be distinct.")
+    raise ValueError("The four result CSV filenames in planning_config.yaml must be distinct.")
 SCENARIO_FIGURE = _filename(_paths["scenario_figure"])
 PLACEMENT_FIGURE_TEMPLATE = _paths["placement_figure_template"]
 _filename(PLACEMENT_FIGURE_TEMPLATE.format(k=1))

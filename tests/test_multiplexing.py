@@ -1,10 +1,10 @@
-"""Task 6 checks against the published Task 5 baseline and network bound."""
+"""Multiplexing results for the published layouts and network bound."""
 import csv
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from phase3.multiplexing import run
+from traffic_planning.multiplexing import run
 
 
 class GainTests(unittest.TestCase):
@@ -16,7 +16,7 @@ class GainTests(unittest.TestCase):
         rows, cls.pools = run(cls.folder)
         cls.summary = {(r['k'], r['method']): r for r in rows}
 
-    def test_task5_baselines(self):
+    def test_baseline_pool_capacities(self):
         for k, expected in [(20, (29793728,)*3), (35, (29825811, 29809215, 29810729)),
                             (50, (29837474, 29867394, 29832766))]:
             for method, peak in zip(('MD', 'CB', 'TB'), expected):

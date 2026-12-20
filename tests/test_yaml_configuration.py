@@ -27,7 +27,7 @@ class YamlConfigurationTests(unittest.TestCase):
             "select_bbu_pools.py", "plot_bbu_results.py",
         ):
             shutil.copy2(PROJECT_DIR / name, self.project / name)
-        self.config = yaml.safe_load((PROJECT_DIR / "config.yaml").read_text(encoding="utf-8"))
+        self.config = yaml.safe_load((PROJECT_DIR / "planning_config.yaml").read_text(encoding="utf-8"))
         self.config["scenario"].update(
             study_bounds=[0, 0, 1, 1], synthetic_rrhs=3, seed=7, pool_counts=[1, 2],
         )
@@ -44,7 +44,7 @@ class YamlConfigurationTests(unittest.TestCase):
         self.write_config()
 
     def write_config(self):
-        (self.project / "config.yaml").write_text(yaml.safe_dump(self.config), encoding="utf-8")
+        (self.project / "planning_config.yaml").write_text(yaml.safe_dump(self.config), encoding="utf-8")
 
     def run_python(self, *arguments, success=True):
         environment = dict(os.environ, PYTHONIOENCODING="utf-8", MPLBACKEND="Agg")

@@ -1,4 +1,4 @@
-"""Read and cross-check the saved results used by the Phase 3 report."""
+"""Read and cross-check the saved results used by the traffic load report."""
 
 import csv
 import json
@@ -166,19 +166,19 @@ def check_pool_traffic(mapping, rows, pools, profiles, curves, scenario, hour, t
 
 def load_report_data(root):
     source = ReportInputs(root)
-    manifest = source.json("phase3/pool_scenarios/manifest.json")
-    model = source.json("phase3/traffic_model/metadata.json")
-    stage4 = source.json("phase3/traffic_balancing_k35/traffic_balancing_metadata.json")
-    require(manifest["unit"] == model["unit"] == stage4["unit"] == UNIT, "Inconsistent source traffic units.")
+    manifest = source.json("traffic_planning/pool_scenarios/manifest.json")
+    model = source.json("traffic_planning/traffic_model/metadata.json")
+    traffic_balancing_metadata = source.json("traffic_planning/traffic_balancing_k35/traffic_balancing_metadata.json")
+    require(manifest["unit"] == model["unit"] == traffic_balancing_metadata["unit"] == UNIT, "Inconsistent source traffic units.")
     peak, adoption = (manifest[key]["hour"] for key in ("modeled_peak", "adoption"))
     reference = manifest["designated_reference_hour"]
     hours = manifest["analysis_hours"]
-    require(peak == model["modeled_peak"]["hour"] == stage4["modeled_peak"]["hour"]
-            and adoption == stage4["adoption"]["hour"] and
-            reference == model["reference_hour"]["designated"] == stage4["designated_reference_hour"]
+    require(peak == model["modeled_peak"]["hour"] == traffic_balancing_metadata["modeled_peak"]["hour"]
+            and adoption == traffic_balancing_metadata["adoption"]["hour"] and
+            reference == model["reference_hour"]["designated"] == traffic_balancing_metadata["designated_reference_hour"]
             and {peak, adoption, reference, *map(hour_label, COMPARISON_HOURS)} <= set(hours),
             "Saved peak, adoption, reference, or analysis hours disagree.")
-    profile_rows = index_rows(source.csv("phase3/traffic_model/hourly_profiles.csv"), "hour")
+    profile_rows = index_rows(source.csv("traffic_planning/traffic_model/hourly_profiles.csv"), "hour")
     curves = {(profile, hour): float(profile_rows[hour,][f"{profile}_mbph_per_rrh"])
               for profile in model["profiles"] for hour in HOUR_LABELS}
     require(all([curves[profile, hour] for hour in HOUR_LABELS] == values for profile, values in model["profiles"].items())
@@ -190,8 +190,8 @@ def load_report_data(root):
             and manifest["rrh_count"] == len(profiles) == 1220 and Counter(profiles.values()) == model["rrh_profile_counts"],
             "Saved RRH population or profile distribution disagrees.")
     totals = {(scenario, row["hour"]): float(row[f"{scenario}_mbph"])
-              for row in source.csv("phase3/traffic_model/scenario_comparison.csv") for scenario in SCENARIOS}
-    network = index_rows(source.csv("phase3/traffic_model/hourly_network_loads.csv"), "hour")
+              for row in source.csv("traffic_planning/traffic_model/scenario_comparison.csv") for scenario in SCENARIOS}
+    network = index_rows(source.csv("traffic_planning/traffic_model/hourly_network_loads.csv"), "hour")
     require(len(totals) == len(HOUR_LABELS) * len(SCENARIOS) and all(
         matches(totals[scenario, hour], fsum(curves[SCENARIOS[scenario] or profile, hour] for profile in profiles.values()))
         for scenario in SCENARIOS for hour in HOUR_LABELS
@@ -199,13 +199,13 @@ def load_report_data(root):
         and peak == max(HOUR_LABELS, key=lambda hour: totals[EXISTING_MIX, hour])
         and all(matches(value, totals[EXISTING_MIX, peak]) for value in (
             manifest["modeled_peak"]["network_load_mbph"], model["modeled_peak"]["load_mbph"],
-            stage4["modeled_peak"]["network_demand_mbph"],
+            traffic_balancing_metadata["modeled_peak"]["network_demand_mbph"],
         )), "Saved network demand disagrees.")
 
     layouts = {}
-    cross = index_rows(source.csv("phase3/pool_scenarios/cross_scenario_comparison.csv"), "layout", "traffic_scenario", "hour", "method")
+    cross = index_rows(source.csv("traffic_planning/pool_scenarios/cross_scenario_comparison.csv"), "layout", "traffic_scenario", "hour", "method")
     for name, k in LAYOUTS.items():
-        prefix = f"phase3/pool_scenarios/{manifest['layouts'][name]['directory']}"
+        prefix = f"traffic_planning/pool_scenarios/{manifest['layouts'][name]['directory']}"
         pool_rows = source.csv(f"{prefix}/active_pools.csv")
         pools = tuple(row["pool_id"] for row in pool_rows)
         require(k == len(set(pools)) == len(pools) == manifest["layouts"][name]["k"]
@@ -216,15 +216,15 @@ def load_report_data(root):
         layouts[name] = item
     require(len(cross) == sum(len(item.summaries) for item in layouts.values()), "Unexpected cross-layout rows.")
     normal = layouts["normal"]
-    counts = index_rows(source.csv("phase3/count_balancing_k35/pool_rrh_counts.csv"), "pool_id")
+    counts = index_rows(source.csv("traffic_planning/count_balancing_k35/pool_rrh_counts.csv"), "pool_id")
     require(counts.keys() == {(pool,) for pool in normal.pools} and all(
         counts[pool,][f"{method}_rrhs"] == normal.snapshots[EXISTING_MIX, adoption, method, pool]["rrh_count"]
         for method in METHODS[:2] for pool in normal.pools
-    ), "K=35 pool counts disagree with Stage 3.")
-    adopted = index_rows(source.csv("phase3/traffic_balancing_k35/adopted_traffic_assignments.csv"), "record_id")
-    require(normal.adopted == {rrh: row["pool_id"] for (rrh,), row in adopted.items()}, "K=35 adoption disagrees with Stage 4.")
-    old_fixed = index_rows(source.csv("phase3/traffic_balancing_k35/fixed_adopted_hourly_loads.csv"), "hour", "pool_id")
+    ), "K=35 pool counts disagree with the count-balancing results.")
+    adopted = index_rows(source.csv("traffic_planning/traffic_balancing_k35/adopted_traffic_assignments.csv"), "record_id")
+    require(normal.adopted == {rrh: row["pool_id"] for (rrh,), row in adopted.items()}, "K=35 adopted mapping disagrees with the traffic-balancing results.")
+    old_fixed = index_rows(source.csv("traffic_planning/traffic_balancing_k35/fixed_adopted_hourly_loads.csv"), "hour", "pool_id")
     require(old_fixed.keys() == {(hour, pool) for hour in HOUR_LABELS for pool in normal.pools} and all(
         all(matches(row[field], normal.fixed["traffic_balanced", hour, pool][field]) for field in ("load_mbph", "rrh_count"))
-        for (hour, pool), row in old_fixed.items()), "K=35 fixed traffic loads disagree with Stage 4.")
+        for (hour, pool), row in old_fixed.items()), "K=35 fixed loads disagree with the traffic-balancing results.")
     return source, manifest, model, layouts, curves, totals

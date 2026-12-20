@@ -21,11 +21,9 @@ env/
 *.key
 .aws/
 
-# Local editor, agent, and operating-system files
+# Local editor and operating-system files
 .idea/
 .vscode/
-.agents/
-.codex/
 .DS_Store
 Thumbs.db
 
@@ -36,13 +34,9 @@ Thumbs.db
 # Unified workflow outputs
 /runs/
 
-# Regenerable Phase 3 simulation and verification outputs
-/results/phase3/traffic_model/
-/results/phase3/count_balancing_k35/
-/results/phase3/traffic_balancing_k35/
-/results/phase3/pool_scenarios/
-/results/phase3/final_report/tmp*/
-/results/phase3/verification/figure_verification.json
-/results/phase3/verification/independent_numerical_results.json
-/results/phase3/verification/phase2_from_30.json
-/results/phase3/verification/phase2_from_40.json
+# Regenerable traffic planning outputs
+/results/traffic_planning/traffic_model/
+/results/traffic_planning/count_balancing_k35/
+/results/traffic_planning/traffic_balancing_k35/
+/results/traffic_planning/pool_scenarios/
+/results/traffic_planning/load_report/tmp*/
