@@ -1,28 +1,33 @@
-"""Task 6: fixed daily assignments and traffic-based multiplexing gain."""
+"""Compare fixed daily assignments by their traffic-based multiplexing gain."""
+
 import argparse
-import csv
 from collections import Counter
+from decimal import Decimal
+from math import isclose
 from pathlib import Path
 from statistics import mean
 
-from settings import PROJECT_DIR, RRHS_FILE, MAX_LINK_DISTANCE_KM, MAX_ROUND_TRIP_DELAY_US
+from settings import MAX_LINK_DISTANCE_KM, MAX_ROUND_TRIP_DELAY_US, PROJECT_DIR, RRHS_FILE
+
+from . import PUBLISHED_FEW_SITES, TRAFFIC_CONFIG
 from .assignment import balance_rrh_counts, balance_traffic_load
 from .count_balancing import BASELINE
 from .pool_scenarios import experiment_layouts
+from .reporting import write_csv
 from .traffic import HOURS, hour_label, load_traffic_model, read_traffic_rrhs
 from .traffic_balancing import EXISTING_MIX, prepare_demand
 
 
 def totals(mapping, curves, pools):
-    loads = {p: [0] * 24 for p in pools}
-    for i, link in mapping.items():
-        for h in HOURS:
-            loads[link.pool_id][h] += curves[i][h]
+    loads = {pool: [0] * len(HOURS) for pool in pools}
+    for rrh, link in mapping.items():
+        for hour in HOURS:
+            loads[link.pool_id][hour] += curves[rrh][hour]
     return loads
 
 
 def improve(layout, initial, curves):
-    """Best improving single move. A round changes the whole day's mapping."""
+    """Apply the best feasible single move until the sum of pool peaks cannot improve."""
     assignment = dict(initial)
     loads = totals(assignment, curves, layout.pool_ids)
     counts = Counter(link.pool_id for link in assignment.values())
@@ -30,97 +35,110 @@ def improve(layout, initial, curves):
     moves = []
     while True:
         best = None
-        for i, old in assignment.items():
-            src = old.pool_id
-            if counts[src] <= 1:
+        peaks = {pool: max(daily) for pool, daily in loads.items()}
+        for rrh, old in assignment.items():
+            source = old.pool_id
+            if counts[source] <= 1:
                 continue
-            q = curves[i]
-            remaining = max(loads[src][h] - q[h] for h in HOURS)
-            for link in layout.options_by_rrh[i]:
-                dst = link.pool_id
-                if dst == src:
+            demand = curves[rrh]
+            remaining = max(loads[source][hour] - demand[hour] for hour in HOURS)
+            for link in layout.options_by_rrh[rrh]:
+                destination = link.pool_id
+                if destination == source:
                     continue
-                new_peak = max(loads[dst][h] + q[h] for h in HOURS)
+                new_peak = max(loads[destination][hour] + demand[hour] for hour in HOURS)
                 if new_peak > cap:
                     continue
-                reduction = max(loads[src]) + max(loads[dst]) - remaining - new_peak
-                rank = (reduction, old.distance_km - link.distance_km, i, dst)
+                reduction = peaks[source] + peaks[destination] - remaining - new_peak
+                rank = (reduction, old.distance_km - link.distance_km, rrh, destination)
                 if reduction > 0 and (best is None or rank > best[0]):
                     best = rank, link
         if best is None:
             return assignment, moves
-        (reduction, _, i, dst), link = best
-        src = assignment[i].pool_id
-        for h in HOURS:
-            loads[src][h] -= curves[i][h]
-            loads[dst][h] += curves[i][h]
-        counts[src] -= 1
-        counts[dst] += 1
-        assignment[i] = link
-        moves.append((i, src, dst, reduction))
+
+        (reduction, _, rrh, destination), link = best
+        source = assignment[rrh].pool_id
+        for hour in HOURS:
+            loads[source][hour] -= curves[rrh][hour]
+            loads[destination][hour] += curves[rrh][hour]
+        counts[source] -= 1
+        counts[destination] += 1
+        assignment[rrh] = link
+        moves.append((rrh, source, destination, reduction))
 
 
-def write(path, data):
-    with path.open('w', encoding='utf-8', newline='') as f:
-        writer = csv.DictWriter(f, fieldnames=list(data[0]), lineterminator='\n')
-        writer.writeheader()
-        writer.writerows(data)
+def number(value):
+    """Export exact integer MBph values and retain fractions where present."""
+    return int(value) if value == int(value) else float(value)
 
 
-def run(output):
-    model = load_traffic_model(PROJECT_DIR / 'task5.yaml')
-    rrhs = read_traffic_rrhs(BASELINE / RRHS_FILE)
-    demands, network, _, hour, _ = prepare_demand(model, rrhs)
-    curves = {r.record_id: model.profiles[r.traffic_profile] for r in rrhs}
-    profile = {r.record_id: r.traffic_profile for r in rrhs}
-    dedicated = sum(map(max, curves.values()))
+def run(output, *, baseline=BASELINE, config=TRAFFIC_CONFIG, few_sites=PUBLISHED_FEW_SITES):
+    model = load_traffic_model(config)
+    rrhs = read_traffic_rrhs(baseline / RRHS_FILE)
+    demands, network, _, adoption, _ = prepare_demand(model, rrhs)
+    # Exact daily arithmetic keeps the local search from taking round-off moves.
+    profiles = {name: tuple(Decimal(str(value)) for value in values) for name, values in model.profiles.items()}
+    profile = {rrh.record_id: rrh.traffic_profile for rrh in rrhs}
+    curves = {rrh: profiles[name] for rrh, name in profile.items()}
+    exact_network = [sum(curve[hour] for curve in curves.values()) for hour in HOURS]
+    if any(not isclose(exact, modeled) for exact, modeled in zip(exact_network, network)):
+        raise ValueError("The fixed-day demand differs from the traffic model.")
+    network_peak = max(exact_network)
+    individual_peaks = {rrh: max(curve) for rrh, curve in curves.items()}
+    dedicated = sum(individual_peaks.values())
     summary, pools, changes, assigned = [], [], [], []
-    for _, sites, layout, _, _ in experiment_layouts(BASELINE, rrhs, PROJECT_DIR / 'task5_k20.txt'):
+    for _, sites, layout, _, _ in experiment_layouts(baseline, rrhs, few_sites):
         k = len(sites)
         ids, graph = layout.pool_ids, layout.options_by_rrh
-        tb = balance_traffic_load(ids, graph, demands[EXISTING_MIX, hour]).assignments
-        mg, moves = improve(layout, tb, curves)
-        for step, (i, src, dst, delta) in enumerate(moves, 1):
-            changes.append(dict(k=k, step=step, record_id=i, profile=profile[i], source=src,
-                                destination=dst, reduction_mbph=delta))
-        for i, link in sorted(mg.items()):
-            assigned.append(dict(k=k, record_id=i, profile=profile[i], tb_pool=tb[i].pool_id,
+        traffic = balance_traffic_load(ids, graph, demands[EXISTING_MIX, adoption]).assignments
+        optimized, moves = improve(layout, traffic, curves)
+        for step, (rrh, source, destination, reduction) in enumerate(moves, 1):
+            changes.append((k, step, rrh, profile[rrh], source, destination, number(reduction)))
+        for rrh, link in sorted(optimized.items()):
+            assigned.append(dict(k=k, record_id=rrh, profile=profile[rrh], tb_pool=traffic[rrh].pool_id,
                                  mg_pool=link.pool_id, km=link.distance_km, rtt_us=link.round_trip_delay_us))
-        methods = dict(MD=layout.nearest_assignments, CB=balance_rrh_counts(ids, graph), TB=tb, MG=mg)
+        methods = {
+            "MD": layout.nearest_assignments,
+            "CB": balance_rrh_counts(ids, graph),
+            "TB": traffic,
+            "MG": optimized,
+        }
         for method, mapping in methods.items():
             if mapping.keys() != curves.keys() or any(
-                link not in graph[i] or link.distance_km > MAX_LINK_DISTANCE_KM
-                or link.round_trip_delay_us >= MAX_ROUND_TRIP_DELAY_US for i, link in mapping.items()
+                link not in graph[rrh] or link.distance_km > MAX_LINK_DISTANCE_KM
+                or link.round_trip_delay_us >= MAX_ROUND_TRIP_DELAY_US for rrh, link in mapping.items()
             ):
-                raise ValueError(f'Invalid assignment for {k} {method}')
+                raise ValueError(f"Invalid assignment for K={k}, {method}.")
             loads = totals(mapping, curves, ids)
-            if any(sum(v[h] for v in loads.values()) != network[h] for h in HOURS):
-                raise ValueError('Hourly demand was not conserved')
+            if any(sum(daily[hour] for daily in loads.values()) != exact_network[hour] for hour in HOURS):
+                raise ValueError("Hourly demand was not conserved.")
             pooled = sum(map(max, loads.values()))
-            if not max(network) <= pooled <= dedicated:
-                raise ValueError('Invalid peak capacity')
-            for p, v in loads.items():
-                members = [i for i in mapping if mapping[i].pool_id == p]
-                d = sum(max(curves[i]) for i in members)
-                if not 0 < max(v) <= d:
-                    raise ValueError('Invalid or empty pool')
-                pools.append(dict(k=k, method=method, pool=p, rrhs=len(members), dedicated_mbph=d,
-                                  pooled_mbph=max(v), gain=d/max(v), peak_hour=hour_label(v.index(max(v)))))
-            summary.append(dict(k=k, method=method, dedicated_mbph=dedicated, pooled_mbph=pooled,
-                                gain=dedicated/pooled, saving_pct=100*(1-pooled/dedicated),
-                                gap_mbph=pooled-max(network), busiest_mbph=max(map(max, loads.values())),
-                                mean_km=mean(x.distance_km for x in mapping.values()),
-                                max_km=max(x.distance_km for x in mapping.values()),
-                                max_rtt_us=max(x.round_trip_delay_us for x in mapping.values()),
-                                changed_vs_tb=sum(mapping[i] != tb[i] for i in mapping)))
+            if not network_peak <= pooled <= dedicated:
+                raise ValueError("Invalid peak capacity.")
+            counts = Counter(link.pool_id for link in mapping.values())
+            dedicated_by_pool = Counter()
+            for rrh, link in mapping.items():
+                dedicated_by_pool[link.pool_id] += individual_peaks[rrh]
+            for pool, daily in loads.items():
+                pool_dedicated, pool_peak = dedicated_by_pool[pool], max(daily)
+                if not counts[pool] or pool_peak > pool_dedicated:
+                    raise ValueError(f"Invalid or empty pool {pool} for K={k}, {method}.")
+                pools.append(dict(k=k, method=method, pool=pool, rrhs=counts[pool],
+                                  dedicated_mbph=number(pool_dedicated), pooled_mbph=number(pool_peak),
+                                  gain=float(pool_dedicated / pool_peak) if pool_peak else 1.0,
+                                  peak_hour=hour_label(daily.index(pool_peak))))
+            summary.append(dict(k=k, method=method, dedicated_mbph=number(dedicated), pooled_mbph=number(pooled),
+                                gain=float(dedicated / pooled) if pooled else 1.0,
+                                saving_pct=100 * (1 - float(pooled / dedicated)) if dedicated else 0.0,
+                                gap_mbph=number(pooled - network_peak), busiest_mbph=number(max(map(max, loads.values()))),
+                                mean_km=mean(link.distance_km for link in mapping.values()),
+                                max_km=max(link.distance_km for link in mapping.values()),
+                                max_rtt_us=max(link.round_trip_delay_us for link in mapping.values()),
+                                changed_vs_tb=sum(mapping[rrh] != traffic[rrh] for rrh in mapping)))
     output.mkdir(parents=True, exist_ok=True)
-    for name, data in [('network', summary), ('pools', pools), ('mg_assignments', assigned)]:
-        write(output / (name+'.csv'), data)
-    with (output / 'moves.csv').open('w', newline='', encoding='utf-8') as f:
-        writer = csv.DictWriter(f, 'k step record_id profile source destination reduction_mbph'.split(),
-                                lineterminator='\n')
-        writer.writeheader()
-        writer.writerows(changes)
+    for name, records in (("network", summary), ("pools", pools), ("mg_assignments", assigned)):
+        write_csv(output / f"{name}.csv", tuple(records[0]), (row.values() for row in records))
+    write_csv(output / "moves.csv", ("k", "step", "record_id", "profile", "source", "destination", "reduction_mbph"), changes)
     return summary, pools
 
 
@@ -154,10 +172,16 @@ def plot(output, summary, pools):
     plt.close(fig)
 
 
-if __name__ == '__main__':
+def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--output', type=Path, default=PROJECT_DIR / 'results' / 'task6')
-    target = parser.parse_args().output
-    results, details = run(target)
-    plot(target, results, details)
-    print(f'Wrote Task 6 results to {target}')
+    parser.add_argument("--config", type=Path, default=TRAFFIC_CONFIG)
+    parser.add_argument("--few-sites", type=Path, default=PUBLISHED_FEW_SITES)
+    parser.add_argument("--output", type=Path, default=PROJECT_DIR / "results" / "task6")
+    args = parser.parse_args()
+    summary, pools = run(args.output, config=args.config, few_sites=args.few_sites)
+    plot(args.output, summary, pools)
+    print(f"Wrote Task 6 results to {args.output}")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,25 +1,29 @@
-# Synthetic examples for exercising the pipeline. Replace values here when
-# sourced demand is available. Each profile independently lists 00:00-23:00.
+# Thesis Annex D (Figures D.1/D.2), calibrated to CNMC 2026T2.
+# Values ordered from 00:00 to 23:00.
+
 unit: MBph
+
 curve_source:
-  status: synthetic_example
-  description: Illustrative values chosen for this project. No Barcelona measurements or thesis data were used.
-  scale: Absolute MB per one-hour interval for one RRH. Each RRH of a given profile uses the same values without further scaling.
+  status: calibrated_measurement_based
+  description: Digitized LTE DL+UL traffic profiles from the 2016 Porto thesis, calibrated using CNMC Spain 2026T2 statistics.
+  scale: Per-RRH hourly traffic in MB. Common calibration factor 42.86322934. Modeled rather than directly measured Barcelona traffic.
 
 reference_hour:
-  policy: designated  # designated or modeled_peak
+  policy: designated
   designated_hour: 15
 
 traffic_balancing:
-  adoption_policy: modeled_peak  # Use designated_reference only for an approved override.
+  adoption_policy: modeled_peak
 
 profiles:
-  residential: [80, 60, 45, 35, 35, 45, 70, 110,
-                150, 165, 170, 175, 185, 190, 200, 210,
-                240, 290, 360, 430, 470, 450, 345, 200]
-  office: [35, 30, 25, 25, 30, 55, 100, 190,
-            300, 390, 450, 470, 440, 430, 460, 450,
-            405, 330, 230, 150, 105, 80, 60, 45]
-  mixed: [70, 55, 45, 40, 45, 65, 105, 180,
-          260, 300, 325, 350, 365, 355, 370, 375,
-          390, 425, 435, 450, 430, 380, 280, 150]
+  residential: [24166, 20694, 15212, 10630, 7540, 6082, 5178, 5697,
+                8954, 11496, 14051, 16082, 17111, 18221, 19233, 19558,
+                19987, 21432, 23223, 23172, 23806, 24844, 26069, 26237]
+
+  office: [14196, 12846, 9421, 8281, 6665, 5915, 5109, 5491,
+           9897, 15542, 20304, 22713, 22726, 22349, 23755, 24814,
+           23806, 22396, 20471, 18114, 16318, 15928, 15615, 15276]
+
+  mixed: [25285, 21903, 18461, 14085, 10604, 8097, 7548, 7848,
+          12216, 17664, 20754, 22932, 24381, 24462, 25838, 26215,
+          25478, 25499, 25658, 24989, 25036, 25598, 26228, 25859]

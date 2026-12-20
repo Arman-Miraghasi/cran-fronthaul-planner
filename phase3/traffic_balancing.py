@@ -17,6 +17,7 @@ from settings import (
     POOLS_FILE, PROJECT_DIR, PROPAGATION_SPEED_M_PER_S, RRHS_FILE,
 )
 
+from . import TRAFFIC_CONFIG
 from .assignment import balance_rrh_counts, balance_traffic_load
 from .count_balancing import BASELINE
 from .layouts import load_k35_layout
@@ -262,7 +263,7 @@ def export_traffic_balancing(baseline_dir: Path, config_path: Path, output_dir: 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--config", type=Path, default=PROJECT_DIR / "phase3.yaml")
+    parser.add_argument("--config", type=Path, default=TRAFFIC_CONFIG)
     args = parser.parse_args()
     try:
         result = export_traffic_balancing(BASELINE, args.config, OUTPUT_DIR)

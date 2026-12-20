@@ -32,7 +32,7 @@ class PoolScenarioTests(unittest.TestCase):
         cls.addClassCleanup(temporary.cleanup)
         cls.root = Path(temporary.name)
         cls.output = cls.root / "first"
-        cls.config = PROJECT_DIR / "phase3.yaml"
+        cls.config = PROJECT_DIR / "tests/fixtures/synthetic_traffic.yaml"
         cls.manifest = export_pool_scenarios(BASELINE, cls.config, cls.output)
         cls.rrhs = read_traffic_rrhs(BASELINE / RRHS_FILE)
         cls.model = load_traffic_model(cls.config)

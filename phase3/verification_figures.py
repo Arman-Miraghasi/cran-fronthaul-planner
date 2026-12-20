@@ -11,7 +11,7 @@ from unittest.mock import patch
 from PIL import Image
 
 from . import final_report
-from .verification import METHODS, OUT, RESULTS, close, indexed, read_json, require, rows
+from .verification import METHODS, RESULTS, close, indexed, read_json, require, rows
 
 SCENARIO_ORDER = ("all_residential", "all_office", "existing_mix")
 METHOD_LABELS = ("Minimum delay", "RRH-count balancing", "Traffic-load balancing")
@@ -104,9 +104,9 @@ def bundle_hashes(root):
             for path in root.rglob("*") if path.is_file()}
 
 
-def main():
-    expected, lines = expected_artists(RESULTS)
-    published = RESULTS / "phase3" / "final_report"
+def verify_figures(results=RESULTS):
+    expected, lines = expected_artists(results)
+    published = results / "phase3" / "final_report"
     method_colors = {}
     shared_scales = defaultdict(set)
     original_figure = final_report.Artifacts.figure
@@ -133,9 +133,13 @@ def main():
             y_label, values, *hours = lines[name]
             require(ax.get_xlabel() == "Hour of day" and ax.get_ylabel() == y_label, f"Line chart axes differ in {name}.")
             if hours:
-                require(len(ax.lines) == 3, "Daily demand chart is missing reference markers.")
+                peak, reference = hours
+                markers = [(peak, "Modeled peak"), (reference, "Reference")] if peak != reference else [
+                    (peak, "Reference and modeled peak"),
+                ]
+                require(len(ax.lines) == len(markers) + 1, "Daily demand chart has unexpected reference markers.")
                 check_series(ax.lines[0].get_ydata(), values, name)
-                for line, hour, prefix in zip(ax.lines[1:], hours, ("Modeled peak", "Reference")):
+                for line, (hour, prefix) in zip(ax.lines[1:], markers):
                     require(line.get_label() == f"{prefix} {hour}", "Incorrect hour marker legend.")
                     check_series(line.get_xdata(), [int(hour[:2])] * 2, name)
             else:
@@ -148,7 +152,7 @@ def main():
     with TemporaryDirectory(prefix="cran-figure-reproduction-") as directory:
         output = Path(directory)
         with patch.object(final_report.Artifacts, "figure", observe):
-            generated = final_report.generate_report(RESULTS, output)
+            generated = final_report.generate_report(results, output)
         require(set(checked) == expected.keys() | lines.keys() and len(checked) == len(set(checked)), "Figure inventory mismatch.")
         require(all(len(limits) == 1 for limits in shared_scales.values()), "Equivalent charts use different vertical scales.")
         require(bundle_hashes(output) == bundle_hashes(published), "Saved report differs from the clean reproduction.")
@@ -160,10 +164,14 @@ def main():
                 assets.append({"path": name, "width_px": image.width, "height_px": image.height})
     result = {"figure_count": len(checked), "csv_table_count": sum(item["path"].endswith(".csv") for item in generated["artifacts"]),
               "figure_artists_match_sources": True, "clean_reproduction_matches_saved_bundle": True, "figures": assets}
-    OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / "figure_verification.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
+    output = results / "phase3" / "verification"
+    output.mkdir(parents=True, exist_ok=True)
+    (output / "figure_verification.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     print(f"Checked plotted values and reproduced {len(checked)} PNGs byte for byte.")
 
 
+    return result
+
+
 if __name__ == "__main__":
-    main()
+    verify_figures()

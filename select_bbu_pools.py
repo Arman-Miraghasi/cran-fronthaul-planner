@@ -633,7 +633,7 @@ def write_min_delay_results(
             (stage_dir / name).replace(results_dir / name)
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "input",
@@ -657,7 +657,7 @@ def main():
     parser.add_argument(
         "--results-dir", type=Path, help="Override the results directory."
     )
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     if args.k is not None and min(args.k) < 1:
         parser.error("Each K must be a positive integer.")
     if args.candidate_pools < 1:

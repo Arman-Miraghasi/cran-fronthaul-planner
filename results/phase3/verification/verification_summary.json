@@ -1,55 +1,41 @@
 {
-  "overall_status": "Numerical and reporting verification passed with a partial provisioning requirement",
-  "baseline_git_head": "88ef905",
-  "environment": {
-    "platform": "Windows",
-    "python": "3.14.2",
-    "scipy": "1.18.1",
-    "matplotlib": "3.11.2"
+  "phase2": {
+    "30": {
+      "checks_passed": 70345,
+      "selected_k": 35
+    },
+    "40": {
+      "checks_passed": 50382,
+      "selected_k": 35
+    }
   },
-  "automated_tests": {"passed": 50, "failed": 0, "original_phase2_included": 15},
-  "phase2_saved_result_checks": {"start_30": 70345, "start_40": 50382},
-  "assignment_compliance": {"verified": 15, "partial": 1, "partial_requirement": "Processing-card provisioning"},
-  "numerical_reconstruction": {
-    "phase2_final_pools": 35,
-    "phase2_feasible_links": 1984,
-    "rrhs_per_layout": 1220,
-    "coverage_percent_by_pool_count": {"20": 100, "35": 100, "50": 100},
-    "stage5_assignment_rows_checked": 131760,
-    "reference_hour": "15:00",
-    "modeled_peak_hour": "17:00",
-    "adopted_hour": "17:00",
-    "peak_network_load_mbph": 448880,
-    "minimum_candidate_cover_certified": 20
+  "rrhs": 1220,
+  "candidate_sites": 819,
+  "minimum_candidate_cover": 20,
+  "assignment_rows_checked": 98820,
+  "modeled_peak_hour": "15:00",
+  "peak_network_load_mbph": 29793728.0,
+  "report_figures_checked": 24,
+  "report_tables_checked": 7,
+  "task4": {
+    "site_id": "CATR0019A",
+    "limiting_direction": "Uplink",
+    "outcome": "PASS",
+    "downlink_margin_db": 17.1395178711212,
+    "uplink_margin_db": 1.1395178711211997
   },
-  "reproducibility": {
-    "frozen_phase2_files_match_git_head": true,
-    "phase2_csv_and_png_reproduction": "Byte-identical",
-    "phase2_workbook_reproduction": "Passed semantic verification",
-    "earlier_phase3_files_byte_identical": 58,
-    "final_report_files_byte_identical": 34,
-    "rendered_pngs_visually_reviewed": 25,
-    "report_csv_tables": 7
-  },
-  "corrected_defects": [
-    "Scenario exports omitted a designated reference hour outside the required and adoption hours",
-    "Regenerated reports retained obsolete hourly baseline scenario figures"
-  ],
-  "default_numerical_outputs_changed": false,
-  "limitations": [
-    "Traffic demand uses synthetic profiles",
-    "Processing-card estimates require a validated capacity model",
-    "Thesis-style figures were verified against the assignment descriptions",
-    "Comparisons involving K=20 combine site placement and pool count effects",
-    "Feasible backup links do not establish operational fault tolerance"
-  ],
-  "evidence": [
-    "engineering_audit.md",
-    "requirement_compliance.csv",
-    "independent_numerical_results.json",
-    "site_cover_dual_certificate.csv",
-    "figure_verification.json",
-    "phase2_from_30.json",
-    "phase2_from_40.json"
-  ]
+  "task6": {
+    "network_cases": 12,
+    "moves_replayed": 9,
+    "multiplexing_gain_by_k": {
+      "20": 1.0560778093966623,
+      "35": 1.0560778093966623,
+      "50": 1.0560778093966623
+    },
+    "gap_mbph_by_k": {
+      "20": 0,
+      "35": 0,
+      "50": 0
+    }
+  }
 }

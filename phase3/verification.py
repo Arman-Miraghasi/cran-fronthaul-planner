@@ -11,9 +11,11 @@ from pathlib import Path
 
 import yaml
 
-ROOT = Path(__file__).resolve().parents[1]
-RESULTS = ROOT / "results"
-OUT = RESULTS / "phase3" / "verification"
+from settings import CONFIG_FILE, PROCESSED_STATIONS_FILE, RESULTS_DIR
+
+from . import PUBLISHED_FEW_SITES, TRAFFIC_CONFIG
+
+RESULTS = RESULTS_DIR
 HOURS = [f"{hour:02d}:00" for hour in range(24)]
 METHODS = ("minimum_delay", "count_balanced", "traffic_balanced")
 SCENARIOS = {"existing_mix": None, "all_residential": "residential", "all_office": "office"}
@@ -400,15 +402,14 @@ def audit_normal_stages(phase3, graph, pools, demand, audit, adoption):
         check_fields(row, {field: expected[field] for field in row if field in expected}, "Stage 4 metrics")
 
 
-def audit(root=ROOT):
-    results = root / "results"
+def audit(results=RESULTS, *, processed=PROCESSED_STATIONS_FILE, traffic=TRAFFIC_CONFIG):
     phase3 = results / "phase3"
-    config = yaml.safe_load((root / "config.yaml").read_text(encoding="utf-8"))
-    traffic_config = yaml.safe_load((root / "phase3.yaml").read_text(encoding="utf-8"))
+    config = yaml.safe_load(CONFIG_FILE.read_text(encoding="utf-8"))
+    traffic_config = yaml.safe_load(traffic.read_text(encoding="utf-8"))
     parameters, radius = config["min_delay"], config["model"]["earth_radius_km"]
     baseline_dir = results / "min_delay_from_30"
     rrhs = indexed(rows(baseline_dir / "scenario_rrhs.csv"), "record_id")
-    processed = indexed(rows(root / "dataset/stations_for_simulation.csv"), "record_id")
+    processed = indexed(rows(processed), "record_id")
     require(processed.keys() == rrhs.keys() and all(all(processed[key][field] == value for field, value in row.items())
                                                    for key, row in rrhs.items()), "Frozen processed dataset disagrees.")
     preferred = {}
@@ -453,6 +454,14 @@ def audit(root=ROOT):
         pools = indexed(rows(directory / "active_pools.csv"), "pool_id")
         require(len(pools) == len({coordinates(row) for row in pools.values()}) == count and all(
             preferred.get(coordinates(row)) == row["candidate_record_id"] for row in pools.values()), "Invalid active site set.")
+        placements = manifest["layouts"][name]
+        site_ids = [row["candidate_record_id"] for row in pools.values()]
+        require(placements["selected_sites"] == [
+            {"pool_id": pool, "candidate_record_id": row["candidate_record_id"]} for pool, row in pools.items()
+        ], "Site manifest differs from the exported layout.")
+        if name == "few" and placements["placement"] == "fixed_candidate_sites":
+            require(site_ids == PUBLISHED_FEW_SITES.read_text(encoding="utf-8").splitlines(),
+                    "FEW changed the published candidate selection.")
         if name == "normal":
             require(all(coordinates(row) == coordinates(baseline_pools[pool]) and row["candidate_record_id"] ==
                         baseline_pools[pool]["candidate_record_id"] for pool, row in pools.items()), "NORMAL changed Phase 2 sites.")
@@ -473,9 +482,12 @@ def audit(root=ROOT):
         cases[name] = {"k": count, "peak_metrics": peak_metrics, "single_move_improvement_witness": checked[-1]}
 
     solver = manifest["layouts"]["few"]["solver"]
-    require(solver["status"] == 0 and close(solver["solver_objective"], 20) and close(solver["lower_bound"], 20)
-            and close(solver["relative_gap"], 0) and certificate["certified_integer_lower_bound"] == cases["few"]["k"],
-            "Saved optimal cover status or independently certified bound disagrees.")
+    require(certificate["certified_integer_lower_bound"] == cases["few"]["k"],
+            "Installed layout size differs from the independently certified bound.")
+    if solver is not None:
+        require(solver["status"] == 0 and close(solver["solver_objective"], 20) and
+                close(solver["lower_bound"], 20) and close(solver["relative_gap"], 0),
+                "Saved optimal cover solver status disagrees with the certificate.")
     return {
         "rrh_count": len(rrhs), "candidate_site_count": len(candidates), "reference_hour": reference, "modeled_peak_hour": peak,
         "adopted_hour": adoption, "peak_network_load_mbph": float(sum(demand["existing_mix", peak].values())),
@@ -484,16 +496,20 @@ def audit(root=ROOT):
     }, weights
 
 
-def main():
-    result, weights = audit()
-    OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / "independent_numerical_results.json").write_text(json.dumps(result, indent=2, allow_nan=False) + "\n", encoding="utf-8")
-    with (OUT / "site_cover_dual_certificate.csv").open("w", encoding="utf-8", newline="") as handle:
+def verify(results=RESULTS, *, processed=PROCESSED_STATIONS_FILE, traffic=TRAFFIC_CONFIG):
+    result, weights = audit(results, processed=processed, traffic=traffic)
+    output = results / "phase3" / "verification"
+    output.mkdir(parents=True, exist_ok=True)
+    (output / "independent_numerical_results.json").write_text(json.dumps(result, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+    with (output / "site_cover_dual_certificate.csv").open("w", encoding="utf-8", newline="") as handle:
         writer = csv.writer(handle)
         writer.writerow(("longitude", "latitude", "weight_numerator"))
         writer.writerows(weights)
     print(f"Verified {result['stage5_assignment_rows_checked']:,} Stage 5 assignment rows and the K=20 cover certificate.")
 
 
+    return result
+
+
 if __name__ == "__main__":
-    main()
+    verify()

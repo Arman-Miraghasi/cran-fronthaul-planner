@@ -643,7 +643,7 @@ def plot_legacy_results(results_dir, figures, summary):
     plot_distance_distribution(figures / DISTANCE_DISTRIBUTION_FIGURE, assignments, ks)
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--results-dir", type=Path, help="Override the results directory."
@@ -651,7 +651,7 @@ def main():
     parser.add_argument(
         "--figures-dir", type=Path, help="Override the figure directory."
     )
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
 
     results_dir = args.results_dir or MIN_DELAY_RESULTS_DIR
     if (

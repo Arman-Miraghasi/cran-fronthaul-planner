@@ -279,7 +279,7 @@ def write_csv(stations, output_path):
             temporary_path.unlink(missing_ok=True)
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "input",
@@ -300,7 +300,7 @@ def main():
         default=DEFAULT_SEED,
         help=f"Random seed for synthetic placement and traffic profiles (default: {DEFAULT_SEED})",
     )
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     if args.synthetic < 0:
         parser.error("--synthetic must be zero or greater.")
     output_path = args.output or (

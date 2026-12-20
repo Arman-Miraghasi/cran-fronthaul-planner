@@ -1,50 +1,50 @@
 {
   "figure_dpi": 300,
   "traffic_unit": "MBph",
-  "modeled_peak": "17:00",
+  "modeled_peak": "15:00",
   "reference_hour": "15:00",
-  "adoption_hour": "17:00",
+  "adoption_hour": "15:00",
   "curve_source": {
-    "status": "synthetic_example",
-    "description": "Illustrative values chosen for this project. No Barcelona measurements or thesis data were used.",
-    "scale": "Absolute MB per one-hour interval for one RRH. Each RRH of a given profile uses the same values without further scaling."
+    "status": "calibrated_measurement_based",
+    "description": "Digitized LTE DL+UL traffic profiles from the 2016 Porto thesis, calibrated using CNMC Spain 2026T2 statistics.",
+    "scale": "Per-RRH hourly traffic in MB. Common calibration factor 42.86322934. Modeled rather than directly measured Barcelona traffic."
   },
   "input_sha256": {
-    "phase3/pool_scenarios/manifest.json": "123d1dcc4d07d6eb8d3b3ad52d63109cb0733606c168e6d8c8b7d62676ffc61c",
-    "phase3/traffic_model/metadata.json": "4787ed0da1d37e92ec6858a920b23c8425c8a46c5c6863fb53ebce2d4d67972b",
-    "phase3/traffic_balancing_k35/traffic_balancing_metadata.json": "e85f369cbeded10e8db662fca0b32dbf5322fdbebfe5e51d364eebc79b43a4be",
-    "phase3/traffic_model/hourly_profiles.csv": "1f720b8e1de0ba252143060b034da3267a7dc6cb913eeaff1a4ffef13777ffdc",
+    "phase3/pool_scenarios/manifest.json": "589fdd9f652ad5b414757654c1ad5eb5d6b58f95d6451a67dc8c56e895ce0fc9",
+    "phase3/traffic_model/metadata.json": "89183669b75824db784b3066652a94a6ba1c19bb38393481ffb9964236213bab",
+    "phase3/traffic_balancing_k35/traffic_balancing_metadata.json": "b3def379689373c2160f80803330799a27efbff9538bb8a81356101fdf4fc602",
+    "phase3/traffic_model/hourly_profiles.csv": "b952aa450365722ee0548b10d898e396149250db7a89fb387dcface44b64a4eb",
     "min_delay_from_30/scenario_rrhs.csv": "acb80f08b4c1152dd729d01a695d2719127287842c7493cc759af62c4f4a0cad",
-    "phase3/traffic_model/scenario_comparison.csv": "320b9aeac4dad6abf1dee0a7f463caf11c958179fa097181495d9cc51b1bf418",
-    "phase3/traffic_model/hourly_network_loads.csv": "2c48490041a751829b584f3efb5b2e1e5824c7c157dbed1263304501319f0c53",
-    "phase3/pool_scenarios/cross_scenario_comparison.csv": "fa68f9953ba46579588cc8dd46047149a74e59e9160f2ff19eee4345a9764f68",
+    "phase3/traffic_model/scenario_comparison.csv": "36ec12bad55179e2c32d84bbbd4c8246bda65e0c9a79b376bb51a52fdd6333e0",
+    "phase3/traffic_model/hourly_network_loads.csv": "66bdba38f342d11b7cbb5365007c6514ce01b669c647861026c4d87822d874a1",
+    "phase3/pool_scenarios/cross_scenario_comparison.csv": "0067abf1a56459165d7d9da6f819bc56f63197a8eeeb991f00fa6f72fc20e0cf",
     "phase3/pool_scenarios/few_k20/active_pools.csv": "2380f9be9e45956e5f2c321cfc4e2d50b50952b6679d60ecb52ff898c6c62ac3",
     "phase3/pool_scenarios/few_k20/feasible_links.csv": "831050460651dfa25825338be68105ab3952a145455a9d924d1fff5017bd37fb",
-    "phase3/pool_scenarios/few_k20/rrh_assignments.csv": "42a9a23635764b2729a9da77b4b59d4c070003c67e63c8d6be401273d4e3a7a4",
-    "phase3/pool_scenarios/few_k20/pool_snapshot_loads.csv": "ea9d2ddd17315d01b5082b34c14ab0d1ec1f4d41e02dede1108b65faa2ffbb56",
-    "phase3/pool_scenarios/few_k20/scenario_summary.csv": "c03edd0fbef8a9c952485af60eccfed2f72bbab9dd9ae66c86a791ec1bb546b1",
-    "phase3/pool_scenarios/few_k20/adopted_assignments.csv": "78d1971095fbfccc10a3f26aded70ea9ec9ed4cc824cd08a0134fa357318e8e5",
-    "phase3/pool_scenarios/few_k20/fixed_hourly_pool_loads.csv": "275558d9faeffb2c53cc249571a38f90fdd3135777cd12d10b720c28aa0f7280",
-    "phase3/pool_scenarios/few_k20/hourly_reassignment_counts.csv": "1199ae88ae6f144cf650c4df939e31c12bef3c36536a117667fcd21d2679b785",
+    "phase3/pool_scenarios/few_k20/rrh_assignments.csv": "ec80daa583d0b8c4825386c42635aa6c6aa60ab742950184bea5b382e790c7de",
+    "phase3/pool_scenarios/few_k20/pool_snapshot_loads.csv": "b0f00dd58cf1dd471dd3b982fa7a3e58b6be129f088759a8a5db0f6d18c166dc",
+    "phase3/pool_scenarios/few_k20/scenario_summary.csv": "65b6bde029975dc3773b039fdbaaf1facbef63d1f3a9c31bf5b22634a92c6cf5",
+    "phase3/pool_scenarios/few_k20/adopted_assignments.csv": "c6fe5756e73bf2314a9529d6de4ed1a41d52b029ccb5d2f7c3c378d4f6f1c3de",
+    "phase3/pool_scenarios/few_k20/fixed_hourly_pool_loads.csv": "13315fcc88b2c59975871fa2d4852e352187f8a671bdcd5e8b911d82a34bd0e0",
+    "phase3/pool_scenarios/few_k20/hourly_reassignment_counts.csv": "ef6cbb481fb8b67af125a3573c80e1a999a33b87c4beac4cf4264fda8729b7e7",
     "phase3/pool_scenarios/normal_k35/active_pools.csv": "2842902cd1c181a47f21dad7a3318770a7e5a0f9e10b8578d9ca0cee9e26529c",
     "phase3/pool_scenarios/normal_k35/feasible_links.csv": "1b228b14a1fc9649919fe832d3395ae45671f1588d8473ba51e0657a1fa67463",
-    "phase3/pool_scenarios/normal_k35/rrh_assignments.csv": "b5e853057128832c12eda26888c60d66052b7b0780713d2662cc97b52e02192b",
-    "phase3/pool_scenarios/normal_k35/pool_snapshot_loads.csv": "13ff8141da18bca23b93fd241b1461afd511547c9425a17b617c78575dc1fd87",
-    "phase3/pool_scenarios/normal_k35/scenario_summary.csv": "c9568287a8084a7e745757e6bbff19818cf52cf60eaf5953d365232a3224f85d",
-    "phase3/pool_scenarios/normal_k35/adopted_assignments.csv": "a12cfddb8dc467806ead3e26f5043ed536e880348d5f589e2c7dee3602b5c892",
-    "phase3/pool_scenarios/normal_k35/fixed_hourly_pool_loads.csv": "8b49d3b6432f0c18099cf3eac68865678c207bf03ff726f3c295ca0df8cd5f45",
-    "phase3/pool_scenarios/normal_k35/hourly_reassignment_counts.csv": "ee009808e29206775b9420bc345d136cb66f414fd25a43293da87f57f9916f0d",
+    "phase3/pool_scenarios/normal_k35/rrh_assignments.csv": "6e956b39f94b8e82e1e311912d688f695e237e96d5f8d772cf472f2fbef9bc26",
+    "phase3/pool_scenarios/normal_k35/pool_snapshot_loads.csv": "5c3c156ab27cb3ab711e4f7d50440e772e6426074b1dc3d1fe931fd4bb27286e",
+    "phase3/pool_scenarios/normal_k35/scenario_summary.csv": "a29ee3881a2e3aef41404cb836be3f621e80ab599a3f10f4886efd1762fce78c",
+    "phase3/pool_scenarios/normal_k35/adopted_assignments.csv": "46050303de90124d281568c91cde79f4a021be9b5a6f5d735575fb982d34049d",
+    "phase3/pool_scenarios/normal_k35/fixed_hourly_pool_loads.csv": "94fb120ba783b227c9119374a82ef2b9810d61dc5bc6bbe8964aa8cbee648bcc",
+    "phase3/pool_scenarios/normal_k35/hourly_reassignment_counts.csv": "e9766f9c2a8f6195eaae5bad2b5aab625c8c2498eb40312d7488152da00d64be",
     "phase3/pool_scenarios/many_k50/active_pools.csv": "0459ffc62828361f83b7499f7c5baa858053060896654b1a77fe2d5f47fd93ea",
     "phase3/pool_scenarios/many_k50/feasible_links.csv": "c9389798551efa8ce8391777213256ffffb34e62efa4f70d20fd9c9988208556",
-    "phase3/pool_scenarios/many_k50/rrh_assignments.csv": "6f68f47bfe1e0515262b0fb733cf3f36bb689a50c0dc25a48cc697436eb652b6",
-    "phase3/pool_scenarios/many_k50/pool_snapshot_loads.csv": "662fcc5cb0602a01969d7722020bd84e33d738b2b444da0a86f001c10e8c405e",
-    "phase3/pool_scenarios/many_k50/scenario_summary.csv": "a932d4c7958b4367d32a29d1909cfb370712696be7ecc303f47c452de0fefb87",
-    "phase3/pool_scenarios/many_k50/adopted_assignments.csv": "3bace7ea6ff7f443f536c2b437508faa54f274da546feecc55b919614e667689",
-    "phase3/pool_scenarios/many_k50/fixed_hourly_pool_loads.csv": "d0577ac3c7c41535c844b840da252fc334e4ffd0444791bcb7bf9e7ad5bb2cf3",
-    "phase3/pool_scenarios/many_k50/hourly_reassignment_counts.csv": "0fea622299ccb7fa4cd4ae7b89f5feb91f5917fe911ebb52e8dd5c960dcf20f9",
+    "phase3/pool_scenarios/many_k50/rrh_assignments.csv": "a820542e6721ea5be543321b41023d6e886058a144df31cb391c014dcc5ec7be",
+    "phase3/pool_scenarios/many_k50/pool_snapshot_loads.csv": "13dbce5f4f3cce72bfc2c499b6876679f0be907965d037c497ae971a2fb48cab",
+    "phase3/pool_scenarios/many_k50/scenario_summary.csv": "c800d2930670b8af8e396ce4109ab233f77e81fe1ac778d3b78318eb23c9e2bc",
+    "phase3/pool_scenarios/many_k50/adopted_assignments.csv": "177d770c2397cef9aaad98c486347ad8e769cf6442d664cded3e2b1d43eb182c",
+    "phase3/pool_scenarios/many_k50/fixed_hourly_pool_loads.csv": "5bdc94ace2337adad34a37033588ae8a064a807ec55fa59016ae1e98f82a07da",
+    "phase3/pool_scenarios/many_k50/hourly_reassignment_counts.csv": "bec14eca71e182c9a058e02d0a144be5a6081be46188b7aa4891069a0e6cf3f1",
     "phase3/count_balancing_k35/pool_rrh_counts.csv": "577de4a9acb79733146176476c6a07fc5300d1cd7a0202b61f658095084ecc03",
-    "phase3/traffic_balancing_k35/adopted_traffic_assignments.csv": "a12cfddb8dc467806ead3e26f5043ed536e880348d5f589e2c7dee3602b5c892",
-    "phase3/traffic_balancing_k35/fixed_adopted_hourly_loads.csv": "da5f6e96fc96258c53a4f100ac7d5bc30183ab3bdeaf3422c5c7365f365edf5d"
+    "phase3/traffic_balancing_k35/adopted_traffic_assignments.csv": "46050303de90124d281568c91cde79f4a021be9b5a6f5d735575fb982d34049d",
+    "phase3/traffic_balancing_k35/fixed_adopted_hourly_loads.csv": "db880ecc2110612674082debc0db450379f4d67062f8ccb590d3e9fd9f4ab99d"
   },
   "requirements": {
     "profiles": "Assignment p. 1 - 24-hour profiles for residential, office, and mixed RRHs",
@@ -66,35 +66,28 @@
       "requirements": [
         "baseline_hours"
       ],
-      "caption": "Minimum-delay pool traffic at 08:00. Normal layout (K=35) | Existing profile mix | Synthetic demand."
+      "caption": "Minimum-delay pool traffic at 08:00. Normal layout (K=35) | Existing profile mix."
     },
     {
       "path": "baseline/minimum_delay_1500.png",
       "requirements": [
         "baseline_hours"
       ],
-      "caption": "Minimum-delay pool traffic at 15:00. Normal layout (K=35) | Existing profile mix | Synthetic demand."
+      "caption": "Minimum-delay pool traffic at 15:00. Normal layout (K=35) | Existing profile mix."
     },
     {
       "path": "baseline/minimum_delay_2100.png",
       "requirements": [
         "baseline_hours"
       ],
-      "caption": "Minimum-delay pool traffic at 21:00. Normal layout (K=35) | Existing profile mix | Synthetic demand."
+      "caption": "Minimum-delay pool traffic at 21:00. Normal layout (K=35) | Existing profile mix."
     },
     {
       "path": "baseline/scenario_loads_1500.png",
       "requirements": [
         "baseline_sensitivity"
       ],
-      "caption": "Minimum-delay traffic by demand scenario at 15:00. Normal layout (K=35) | Reference | Synthetic demand."
-    },
-    {
-      "path": "baseline/scenario_loads_1700.png",
-      "requirements": [
-        "baseline_sensitivity"
-      ],
-      "caption": "Minimum-delay traffic by demand scenario at 17:00. Normal layout (K=35) | Modeled peak | Synthetic demand."
+      "caption": "Minimum-delay traffic by demand scenario at 15:00. Normal layout (K=35) | Reference and modeled peak."
     },
     {
       "path": "tables/baseline_pool_loads.csv",
@@ -109,119 +102,119 @@
       "requirements": [
         "profiles"
       ],
-      "caption": "Hourly traffic profiles per RRH. Three independently specified synthetic profiles."
+      "caption": "Hourly traffic profiles per RRH. Residential, office, and mixed demand."
     },
     {
       "path": "baseline/network_daily_traffic.png",
       "requirements": [
         "network"
       ],
-      "caption": "Total network traffic over 24 hours. Synthetic demand summed across all 1,220 RRHs."
+      "caption": "Total network traffic over 24 hours. Existing profile mix summed across all 1,220 RRHs."
     },
     {
       "path": "balancing/rrh_counts_k20.png",
       "requirements": [
         "assigned_counts"
       ],
-      "caption": "Assigned RRHs by pool and method. Few pools (K=20) | Existing profile mix | Adoption hour 17:00."
+      "caption": "Assigned RRHs by pool and method. Few pools (K=20) | Existing profile mix | Adoption hour 15:00."
     },
     {
       "path": "balancing/peak_pool_load_k20.png",
       "requirements": [
         "peak_load"
       ],
-      "caption": "Pool traffic at modeled peak 17:00. Few pools (K=20) | Synthetic demand | Fixed mappings, traffic adoption 17:00."
+      "caption": "Pool traffic at modeled peak 15:00. Few pools (K=20) | Fixed mappings, traffic adoption 15:00."
     },
     {
       "path": "balancing/mean_daily_pool_load_k20.png",
       "requirements": [
         "daily_mean"
       ],
-      "caption": "Mean hourly pool traffic over 24 hours. Few pools (K=20) | Synthetic demand | Arithmetic mean under fixed mappings."
+      "caption": "Mean hourly pool traffic over 24 hours. Few pools (K=20) | Arithmetic mean under fixed mappings."
     },
     {
       "path": "traffic_scenarios/balanced_sensitivity_k20.png",
       "requirements": [
         "sensitivity"
       ],
-      "caption": "Traffic-balanced pool loads at 15:00. Few pools (K=20) | Reference-hour assignments solved separately | Synthetic demand."
+      "caption": "Traffic-balanced pool loads at 15:00. Few pools (K=20) | Reference-hour assignments solved separately."
     },
     {
       "path": "distance_analysis/assigned_distance_k20.png",
       "requirements": [
         "distances"
       ],
-      "caption": "Distribution of assigned fronthaul link lengths. Few pools (K=20) | Adoption hour 17:00 | 1,220 RRHs per method."
+      "caption": "Distribution of assigned fronthaul link lengths. Few pools (K=20) | Adoption hour 15:00 | 1,220 RRHs per method."
     },
     {
       "path": "balancing/rrh_counts_k35.png",
       "requirements": [
         "assigned_counts"
       ],
-      "caption": "Assigned RRHs by pool and method. Normal pools (K=35) | Existing profile mix | Adoption hour 17:00."
+      "caption": "Assigned RRHs by pool and method. Normal pools (K=35) | Existing profile mix | Adoption hour 15:00."
     },
     {
       "path": "balancing/peak_pool_load_k35.png",
       "requirements": [
         "peak_load"
       ],
-      "caption": "Pool traffic at modeled peak 17:00. Normal pools (K=35) | Synthetic demand | Fixed mappings, traffic adoption 17:00."
+      "caption": "Pool traffic at modeled peak 15:00. Normal pools (K=35) | Fixed mappings, traffic adoption 15:00."
     },
     {
       "path": "balancing/mean_daily_pool_load_k35.png",
       "requirements": [
         "daily_mean"
       ],
-      "caption": "Mean hourly pool traffic over 24 hours. Normal pools (K=35) | Synthetic demand | Arithmetic mean under fixed mappings."
+      "caption": "Mean hourly pool traffic over 24 hours. Normal pools (K=35) | Arithmetic mean under fixed mappings."
     },
     {
       "path": "traffic_scenarios/balanced_sensitivity_k35.png",
       "requirements": [
         "sensitivity"
       ],
-      "caption": "Traffic-balanced pool loads at 15:00. Normal pools (K=35) | Reference-hour assignments solved separately | Synthetic demand."
+      "caption": "Traffic-balanced pool loads at 15:00. Normal pools (K=35) | Reference-hour assignments solved separately."
     },
     {
       "path": "distance_analysis/assigned_distance_k35.png",
       "requirements": [
         "distances"
       ],
-      "caption": "Distribution of assigned fronthaul link lengths. Normal pools (K=35) | Adoption hour 17:00 | 1,220 RRHs per method."
+      "caption": "Distribution of assigned fronthaul link lengths. Normal pools (K=35) | Adoption hour 15:00 | 1,220 RRHs per method."
     },
     {
       "path": "balancing/rrh_counts_k50.png",
       "requirements": [
         "assigned_counts"
       ],
-      "caption": "Assigned RRHs by pool and method. Many pools (K=50) | Existing profile mix | Adoption hour 17:00."
+      "caption": "Assigned RRHs by pool and method. Many pools (K=50) | Existing profile mix | Adoption hour 15:00."
     },
     {
       "path": "balancing/peak_pool_load_k50.png",
       "requirements": [
         "peak_load"
       ],
-      "caption": "Pool traffic at modeled peak 17:00. Many pools (K=50) | Synthetic demand | Fixed mappings, traffic adoption 17:00."
+      "caption": "Pool traffic at modeled peak 15:00. Many pools (K=50) | Fixed mappings, traffic adoption 15:00."
     },
     {
       "path": "balancing/mean_daily_pool_load_k50.png",
       "requirements": [
         "daily_mean"
       ],
-      "caption": "Mean hourly pool traffic over 24 hours. Many pools (K=50) | Synthetic demand | Arithmetic mean under fixed mappings."
+      "caption": "Mean hourly pool traffic over 24 hours. Many pools (K=50) | Arithmetic mean under fixed mappings."
     },
     {
       "path": "traffic_scenarios/balanced_sensitivity_k50.png",
       "requirements": [
         "sensitivity"
       ],
-      "caption": "Traffic-balanced pool loads at 15:00. Many pools (K=50) | Reference-hour assignments solved separately | Synthetic demand."
+      "caption": "Traffic-balanced pool loads at 15:00. Many pools (K=50) | Reference-hour assignments solved separately."
     },
     {
       "path": "distance_analysis/assigned_distance_k50.png",
       "requirements": [
         "distances"
       ],
-      "caption": "Distribution of assigned fronthaul link lengths. Many pools (K=50) | Adoption hour 17:00 | 1,220 RRHs per method."
+      "caption": "Distribution of assigned fronthaul link lengths. Many pools (K=50) | Adoption hour 15:00 | 1,220 RRHs per method."
     },
     {
       "path": "tables/assigned_link_distance_histograms.csv",
@@ -242,7 +235,7 @@
       "requirements": [
         "sensitivity"
       ],
-      "caption": "Independently balanced synthetic profile scenarios at the reference hour."
+      "caption": "Independently balanced demand scenarios at the reference hour."
     },
     {
       "path": "tables/cross_layout_comparison.csv",
@@ -256,21 +249,21 @@
       "requirements": [
         "cross_layout"
       ],
-      "caption": "Fairness and peak load by pool layout. Synthetic demand | Fixed traffic mapping from 17:00 | Peak load evaluated at 17:00."
+      "caption": "Fairness and peak load by pool layout. Fixed traffic mapping from 15:00 | Peak load evaluated at 15:00."
     },
     {
       "path": "pool_comparison/link_tradeoffs.png",
       "requirements": [
         "cross_layout"
       ],
-      "caption": "Assigned-link performance and reassignment. Synthetic demand | Fixed traffic mapping from 17:00 | Peak load evaluated at 17:00."
+      "caption": "Assigned-link performance and reassignment. Fixed traffic mapping from 15:00 | Peak load evaluated at 15:00."
     },
     {
       "path": "pool_comparison/coverage_and_alternatives.png",
       "requirements": [
         "cross_layout"
       ],
-      "caption": "Coverage and connection alternatives by pool layout. Synthetic demand | Fixed traffic mapping from 17:00 | Peak load evaluated at 17:00."
+      "caption": "Coverage and connection alternatives by pool layout. Fixed traffic mapping from 15:00 | Peak load evaluated at 15:00."
     },
     {
       "path": "tables/hourly_assignment_changes.csv",

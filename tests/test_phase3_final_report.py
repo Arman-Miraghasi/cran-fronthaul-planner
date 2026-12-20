@@ -2,6 +2,7 @@
 
 import csv
 import json
+from shutil import copytree
 import unittest
 from collections import Counter
 from pathlib import Path
@@ -9,8 +10,10 @@ from tempfile import TemporaryDirectory
 
 from PIL import Image
 
-from phase3.final_report import DPI, REQUIREMENTS, RESULTS, generate_report
+from phase3.count_balancing import BASELINE
+from phase3.final_report import DPI, REQUIREMENTS
 from phase3.final_report_data import METHODS, check_pool_traffic, load_report_data
+from planner import export_load_study
 
 
 def read_rows(path):
@@ -23,14 +26,14 @@ class FinalReportTests(unittest.TestCase):
     def setUpClass(cls):
         temporary = TemporaryDirectory()
         cls.addClassCleanup(temporary.cleanup)
-        cls.output = Path(temporary.name)
-        source_manifest = json.loads((RESULTS / "phase3/pool_scenarios/manifest.json").read_text(encoding="utf-8"))
-        active_hours = {source_manifest["modeled_peak"]["hour"], source_manifest["designated_reference_hour"]}
-        stale_hour = next(hour for hour in range(24) if f"{hour:02d}:00" not in active_hours)
-        cls.stale = cls.output / f"baseline/scenario_loads_{stale_hour:02d}00.png"
-        cls.stale.parent.mkdir()
+        cls.results = Path(temporary.name)
+        baseline = cls.results / BASELINE.name
+        copytree(BASELINE, baseline)
+        cls.output = cls.results / "phase3/final_report"
+        cls.stale = cls.output / "baseline/scenario_loads_0000.png"
+        cls.stale.parent.mkdir(parents=True)
         cls.stale.write_bytes(b"Obsolete reference-hour figure from a previous report")
-        cls.manifest = generate_report(RESULTS, cls.output)
+        cls.manifest = export_load_study(cls.results, baseline)
 
     def test_all_artifacts_are_inventory_linked_and_rendered(self):
         inventory = {item["path"]: item for item in self.manifest["artifacts"]}
@@ -80,7 +83,7 @@ class FinalReportTests(unittest.TestCase):
             check_pool_traffic(mapping, rows, ("A", "B"), profiles, curves, "existing_mix", "08:00", 300)
 
     def test_daily_mean_uses_fixed_loads_under_all_three_methods(self):
-        _, _, _, layouts, _, _ = load_report_data(RESULTS)
+        _, _, _, layouts, _, _ = load_report_data(self.results)
         for row in read_rows(self.output / "tables/mean_hourly_pool_loads.csv"):
             fixed = layouts[row["layout"]].fixed
             values = [float(rec["load_mbph"]) for (method, _, pool), rec in fixed.items()

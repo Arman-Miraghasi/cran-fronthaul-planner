@@ -1,3 +1,4 @@
 matplotlib
 PyYAML
 openpyxl
+scipy>=1.9

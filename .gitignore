@@ -33,6 +33,9 @@ Thumbs.db
 /task_references/
 /.release/
 
+# Unified workflow outputs
+/runs/
+
 # Regenerable Phase 3 simulation and verification outputs
 /results/phase3/traffic_model/
 /results/phase3/count_balancing_k35/

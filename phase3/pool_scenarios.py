@@ -17,6 +17,7 @@ from settings import (
     POOLS_FILE, PROJECT_DIR, PROPAGATION_SPEED_M_PER_S, RRHS_FILE,
 )
 
+from . import TRAFFIC_CONFIG, PUBLISHED_FEW_SITES
 from .assignment import balance_rrh_counts, balance_traffic_load
 from .count_balancing import BASELINE
 from .layouts import make_pool_sites, build_fixed_layout, farthest_first_sites, load_k35_layout, minimum_cover_sites, saved_pool_sites
@@ -222,11 +223,14 @@ def export_pool_scenarios(baseline: Path, config: Path, output_dir: Path, few_si
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--config", type=Path, default=PROJECT_DIR / "phase3.yaml")
-    parser.add_argument("--few-sites", type=Path, help="Reuse 20 candidate IDs in pool order, one ID per line.")
+    parser.add_argument("--config", type=Path, default=TRAFFIC_CONFIG)
+    placement = parser.add_mutually_exclusive_group()
+    placement.add_argument("--few-sites", type=Path, default=PUBLISHED_FEW_SITES,
+                           help="Reuse 20 candidate IDs in pool order (default: published layout).")
+    placement.add_argument("--solve-few", action="store_true", help="Solve for a new minimum 20-site cover.")
     args = parser.parse_args()
     try:
-        manifest = export_pool_scenarios(BASELINE, args.config, OUTPUT_DIR, args.few_sites)
+        manifest = export_pool_scenarios(BASELINE, args.config, OUTPUT_DIR, None if args.solve_few else args.few_sites)
     except (OSError, ValueError, OverflowError, csv.Error, yaml.YAMLError) as error:
         parser.exit(1, f"Pool scenario experiment failed. {error}\n")
     for name, result in manifest["layouts"].items():

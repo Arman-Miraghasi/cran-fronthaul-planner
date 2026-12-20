@@ -8,13 +8,14 @@ import yaml
 
 from settings import MIN_DELAY_RESULTS_DIR, PROJECT_DIR, RRHS_FILE
 
+from . import TRAFFIC_CONFIG
 from .reporting import export_traffic_model
 from .traffic import load_traffic_model
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--config", type=Path, default=PROJECT_DIR / "phase3.yaml")
+    parser.add_argument("--config", type=Path, default=TRAFFIC_CONFIG)
     args = parser.parse_args()
     output = PROJECT_DIR / "results" / "phase3" / "traffic_model"
     try:

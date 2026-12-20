@@ -95,7 +95,7 @@ class TrafficBalancingRunTests(unittest.TestCase):
         cls.addClassCleanup(directory.cleanup)
         cls.temp = Path(directory.name)
         cls.output = cls.temp / "default"
-        cls.config = PROJECT_DIR / "phase3.yaml"
+        cls.config = PROJECT_DIR / "tests/fixtures/synthetic_traffic.yaml"
         cls.model = load_traffic_model(cls.config)
         cls.layout = load_k35_layout(BASELINE)
         cls.rrhs = {rrh.record_id: rrh for rrh in read_traffic_rrhs(BASELINE / RRHS_FILE)}

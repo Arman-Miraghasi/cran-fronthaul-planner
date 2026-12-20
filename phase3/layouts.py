@@ -220,7 +220,7 @@ def minimum_cover_sites(rrhs, expected_k):
         from scipy.optimize import Bounds, LinearConstraint, milp
         from scipy.sparse import csc_matrix
     except ImportError as error:
-        raise ValueError("The few-pool experiment requires SciPy from requirements-pool-scenarios.txt.") from error
+        raise ValueError("The few-pool experiment requires SciPy from requirements.txt.") from error
 
     candidates = [rrhs[index] for index in sorted(candidate_indices(rrhs))]
     points = {rrh.record_id: rrh.point for rrh in candidates}

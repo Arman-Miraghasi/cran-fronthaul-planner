@@ -1,7 +1,7 @@
 requirement_id,requirement,status,artifact_paths
 profiles,"Assignment p. 1 - 24-hour profiles for residential, office, and mixed RRHs",generated,baseline/rrh_traffic_profiles.png
 baseline_hours,"Assignment p. 1, 1a - separate minimum-delay load figures at 08:00, 15:00, and 21:00",generated,baseline/minimum_delay_0800.png | baseline/minimum_delay_1500.png | baseline/minimum_delay_2100.png | tables/baseline_pool_loads.csv
-baseline_sensitivity,"Assignment p. 1, 1b - grouped baseline profiles at the reference and modeled peak",generated,baseline/scenario_loads_1500.png | baseline/scenario_loads_1700.png | tables/baseline_pool_loads.csv
+baseline_sensitivity,"Assignment p. 1, 1b - grouped baseline profiles at the reference and modeled peak",generated,baseline/scenario_loads_1500.png | tables/baseline_pool_loads.csv
 network,"Assignment p. 1, 1c - total daily network demand, following the written Figure 4.21 description",generated,baseline/network_daily_traffic.png
 assigned_counts,"Assignment p. 2, 2a(i-ii) - per-pool RRH counts by method",generated,balancing/rrh_counts_k20.png | balancing/rrh_counts_k35.png | balancing/rrh_counts_k50.png
 hour_changes,"Assignment p. 2, 2b - theoretical hour-to-hour RRH changes and fixed adoption",generated,tables/hourly_assignment_changes.csv | engineering_summary.md

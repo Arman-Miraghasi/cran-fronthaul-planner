@@ -18,7 +18,7 @@ from settings import MIN_DELAY_RESULTS_DIR, PROJECT_DIR, RRHS_FILE
 class TrafficModelTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.config_path = PROJECT_DIR / "phase3.yaml"
+        cls.config_path = PROJECT_DIR / "tests/fixtures/synthetic_traffic.yaml"
         cls.config = yaml.safe_load(cls.config_path.read_text(encoding="utf-8"))
         cls.model = load_traffic_model(cls.config_path)
         cls.scenario_path = MIN_DELAY_RESULTS_DIR / RRHS_FILE
